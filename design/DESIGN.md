@@ -1,22 +1,46 @@
 # Design
 
-**On trial:** black page, white text, one teal accent for buttons and links only. Normal font sizes and
-simple layouts. The team will send its own design later; until then screens stay plain and features come first.
+**Draft shown to the team on 24 December 2026, waiting for their yes.** Only the public home page uses it so far.
 
-**Reference from the team (23 December 2026):** a site with a pale lavender page (about `#F2F1FF`), white
-rounded menu bar, indigo accent (about `#5548E0`), near-black text and a clean medium-weight geometric
-font. Use the mood, not the layout, drawings or logo. Its indigo replaces teal if the team confirms it.
+## The idea
+A walk to the ghat at Kumbh time: saffron sun, temple niches, marigold petals and real photographs of
+Nashik. References from the team: Agrumea Farm (large elegant orange letters on cream), Heron AI (orange,
+black and beige), MIA, and Satwaj's portfolio (floating menu, big colour blocks). Mood only, never copied.
 
-**Two separate areas:** a public phone app that needs no sign-in, and a police and control-room dashboard
-behind a sign-in. One codebase, one backend.
+## Colour (`frontend/src/styles/tokens.css`)
+| Token | Value | Use |
+| --- | --- | --- |
+| `paper` / `card` / `sand` | `#FCF0DF` / `#FFFAF2` / `#F3DCBC` | page / panels / quiet buttons |
+| `orange` | `#EA500F` | headlines and large blocks. Too light for small text |
+| `deep` | `#C03A06` | main buttons, small orange text |
+| `kumkum` | `#561813` | dark blocks, headings on cream |
+| `marigold` | `#F7A51C` | petals, large numbers on kumkum |
+| `ink` / `soft` | `#2A1410` / `#6A483B` | text / secondary text |
 
-Tried and rejected on 23 December 2026: beige page, violet accent and strip, very heavy headline font,
-moving-dots crowd drawing. Do not bring these back.
+**Risk colours** (`low`, `moderate`, `high`, `critical`, `no-data`) are used only inside `LevelMark`, which
+always adds bars and the word. This keeps "High" apart from the orange of the design.
 
-## Always true, in every design
-- Green, yellow, orange and red mean crowd **risk** and nothing else, and the level is also written in words.
-- Easy before beautiful: plain dashboards, big buttons, direct words. No 3D or decoration.
-- Colours and fonts live only in `frontend/src/styles/tokens.css`.
-- Every text comes from `frontend/src/i18n/` in English (default), Hindi and Marathi.
-- Text contrast meets WCAG AA, buttons are at least 44 px high, and the keyboard works.
+## Type
+**Gotu** for headlines and **Mukta** for text. Both come from Ek Type, are free, and are drawn for Devanagari and
+Latin together, so Hindi and Marathi will look at home.
+
+## Shapes and pictures
+- Photos stand in an arch, like a temple niche. Blocks have large round corners. Buttons are pills.
+- The crowd meter is a flight of ghat steps that fills from the bottom.
+- Photos must be free to use, with the credit in `features/home/credits.json`. Prefer Nashik. No close-up
+  portraits of private people.
+
+## Motion
+Once, when the page opens: the sun comes up and the arches rise. Petals fall behind the words. Nothing else
+moves by itself, and nothing moves with "reduce motion" on.
+
+## Two areas
+- **Public app:** no sign-in, this look. English first; Hindi and Marathi after the design is agreed.
+- **Police and control room:** sign-in, English, the same colours but a calm dashboard with few pictures.
+
+## Always true
+- Easy before beautiful: big buttons (44 px or more), direct words, WCAG AA contrast, keyboard use.
 - SIMULATED, REPLAY and "No data" labels are always visible.
+
+## Tried and rejected
+Violet accent and strip, very heavy headline font, moving-dots crowd drawing, plain black page.

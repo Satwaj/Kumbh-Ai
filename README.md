@@ -4,8 +4,8 @@ A final-year project on crowd safety for the Nashik Kumbh. It will join crowd da
 sources, predict which area will become crowded, explain why, and suggest the safest action.
 A person always decides.
 
-**Status:** the backend is ready except for camera counting. The screens come next; for now the website
-only shows the system status. The large Kumbh crowd is simulated and always labelled as simulated.
+**Status:** the backend is ready except for camera counting. The public home page is a first design draft,
+with live simulated crowd levels, nearby places and SOS. The other screens come next.
 
 ## What the backend can do
 
@@ -80,7 +80,7 @@ cd frontend
 npm run dev
 ```
 
-Open http://localhost:5173. "System status" should say OK for the API and the database.
+Open http://localhost:5173. The crowd section should list eight places.
 
 ## Checks
 

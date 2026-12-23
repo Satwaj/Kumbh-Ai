@@ -1,12 +1,30 @@
-/* The only place for colours and fonts. Trial theme: black, white and teal. */
+/* The only place for colours, fonts and shared sizes. See design/DESIGN.md. */
 @theme {
-  --color-paper: #000000;
-  --color-raised: #111111;
-  --color-line: #2e2e2e;
-  --color-ink: #ffffff;
-  --color-soft: #b8b8b8;
-  /* Leans blue, so it is never mistaken for the green of a safe zone. */
-  --color-accent: #2dd4bf;
-  --color-on-accent: #000000;
-  --font-sans: system-ui, "Segoe UI", "Nirmala UI", sans-serif;
+  --color-paper: #fcf0df;
+  --color-sand: #f3dcbc;
+  --color-card: #fffaf2;
+  --color-line: #e0c39c;
+  --color-orange: #ea500f;
+  --color-deep: #c03a06;
+  --color-kumkum: #561813;
+  --color-ink: #2a1410;
+  --color-soft: #6a483b;
+  --color-marigold: #f7a51c;
+
+  /* Crowd risk. Used only on a level mark, and always beside the level in words. */
+  --color-low: #1f7a4d;
+  --color-moderate: #8a6500;
+  --color-high: #b04a00;
+  --color-critical: #a80f1e;
+  --color-no-data: #6b6b6b;
+
+  --font-display: "Gotu", "Nirmala UI", serif;
+  --font-sans: "Mukta", "Nirmala UI", system-ui, sans-serif;
+
+  --text-hero: clamp(3.1rem, min(10.4vw, 17svh), 11rem);
+  --text-title: clamp(2.4rem, 6vw, 5.75rem);
+  --text-lead: clamp(1.125rem, 1.45vw, 1.4rem);
+
+  --radius-block: clamp(28px, 4vw, 56px);
+  --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
 }
