@@ -3,76 +3,15 @@
 
 @layer base {
   html {
-    -webkit-text-size-adjust: 100%;
+    color-scheme: dark;
   }
   body {
     background: var(--color-paper);
     color: var(--color-ink);
     font-family: var(--font-sans);
-    -webkit-font-smoothing: antialiased;
-    overflow-x: clip;
-  }
-  ::selection {
-    background: var(--color-accent);
-    color: var(--color-paper);
   }
   :focus-visible {
-    outline: 2px solid currentColor;
-    outline-offset: 4px;
-  }
-}
-
-@utility wrap {
-  width: 100%;
-  max-width: 1760px;
-  margin-inline: auto;
-  padding-inline: clamp(20px, 4vw, 72px);
-}
-
-@utility display {
-  font-family: var(--font-display);
-  font-weight: 750;
-  letter-spacing: -0.045em;
-  line-height: 0.86;
-  text-wrap: balance;
-}
-
-/* Hindi and Marathi vowel signs sit above and below the line, so they need more room. */
-:is(:lang(hi), :lang(mr)) .display {
-  letter-spacing: -0.01em;
-  line-height: 1.12;
-}
-:is(:lang(hi), :lang(mr)) .text-hero {
-  font-size: clamp(3rem, 10vw, 10rem);
-}
-
-/* The headline rises one line at a time, once, when the page opens. */
-@keyframes rise {
-  from {
-    transform: translateY(105%);
-  }
-}
-.rise {
-  display: block;
-  overflow: hidden;
-  padding-block: 0.08em;
-  margin-block: -0.08em;
-}
-.rise > span {
-  display: block;
-  animation: rise 1s var(--ease-settle) var(--delay, 0s) backwards;
-}
-
-:is(:lang(hi), :lang(mr)) .rise {
-  padding-block: 0.24em 0.12em;
-  margin-block: -0.24em -0.12em;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-    transition: none !important;
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
   }
 }

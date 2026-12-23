@@ -1,0 +1,44 @@
+{
+  "trained_at": "2026-12-23T18:16:53.348531+00:00",
+  "data": "simulated days only; this does not prove accuracy on a real crowd",
+  "unit": "share of safe capacity",
+  "baseline": "the crowd stays the same",
+  "train_days": 40,
+  "test_days": 12,
+  "test_rows": 27072,
+  "horizons": {
+    "15": {
+      "model": {
+        "mae": 0.0085,
+        "rmse": 0.015
+      },
+      "baseline": {
+        "mae": 0.0137,
+        "rmse": 0.0211
+      },
+      "model_is_better": true
+    },
+    "30": {
+      "model": {
+        "mae": 0.0112,
+        "rmse": 0.0237
+      },
+      "baseline": {
+        "mae": 0.0237,
+        "rmse": 0.0364
+      },
+      "model_is_better": true
+    },
+    "60": {
+      "model": {
+        "mae": 0.0164,
+        "rmse": 0.0375
+      },
+      "baseline": {
+        "mae": 0.0447,
+        "rmse": 0.0665
+      },
+      "model_is_better": true
+    }
+  }
+}

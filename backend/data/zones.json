@@ -1,0 +1,76 @@
+{
+ "zones": [
+  {
+   "id": "ramkund",
+   "name": "Ramkund",
+   "centre": [
+    73.791201,
+    20.007867
+   ],
+   "osm": "relation/20140840"
+  },
+  {
+   "id": "panchavati",
+   "name": "Panchavati",
+   "centre": [
+    73.793572,
+    20.006685
+   ],
+   "osm": "node/2629584786"
+  },
+  {
+   "id": "kalaram",
+   "name": "Kalaram Temple",
+   "centre": [
+    73.795219,
+    20.00695
+   ],
+   "osm": "way/361247890"
+  },
+  {
+   "id": "tapovan",
+   "name": "Tapovan",
+   "centre": [
+    73.812857,
+    20.000743
+   ],
+   "osm": "way/390062470"
+  },
+  {
+   "id": "nashik_road",
+   "name": "Nashik Road Station",
+   "centre": [
+    73.842084,
+    19.948058
+   ],
+   "osm": "node/794350354"
+  },
+  {
+   "id": "cbs",
+   "name": "CBS",
+   "centre": [
+    73.78033,
+    19.997732
+   ],
+   "osm": "way/321114668"
+  },
+  {
+   "id": "trimbakeshwar",
+   "name": "Trimbakeshwar Temple",
+   "centre": [
+    73.530745,
+    19.93213
+   ],
+   "osm": "way/431774966"
+  },
+  {
+   "id": "kushavarta",
+   "name": "Kushavarta Kund",
+   "centre": [
+    73.527614,
+    19.932741
+   ],
+   "osm": "way/1533200243"
+  }
+ ]
+}

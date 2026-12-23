@@ -1,0 +1,3092 @@
+[
+{
+"id": "node/10051753213",
+"type": "food",
+"name": null,
+"at": [
+73.530591,
+19.932928
+],
+"sample": false
+},
+{
+"id": "node/11373708101",
+"type": "food",
+"name": null,
+"at": [
+73.781615,
+19.999122
+],
+"sample": false
+},
+{
+"id": "node/11373727719",
+"type": "toilet",
+"name": null,
+"at": [
+73.778875,
+19.994508
+],
+"sample": false
+},
+{
+"id": "node/11907115858",
+"type": "food",
+"name": "Hotel Samadhan",
+"at": [
+73.537059,
+19.937895
+],
+"sample": false
+},
+{
+"id": "node/11907132364",
+"type": "food",
+"name": "Hotel Shiv Sagar",
+"at": [
+73.539742,
+19.940144
+],
+"sample": false
+},
+{
+"id": "node/12872558437",
+"type": "hospital",
+"name": "Dr Avishkar Patil",
+"at": [
+73.814163,
+19.985897
+],
+"sample": false
+},
+{
+"id": "node/13474093828",
+"type": "food",
+"name": "Sita Maa Rasoi",
+"at": [
+73.796267,
+20.007629
+],
+"sample": false
+},
+{
+"id": "node/13475353247",
+"type": "toilet",
+"name": null,
+"at": [
+73.796523,
+20.011502
+],
+"sample": false
+},
+{
+"id": "node/13477059851",
+"type": "food",
+"name": "Kaka Ka Dhaba",
+"at": [
+73.774732,
+19.973133
+],
+"sample": false
+},
+{
+"id": "node/13477059852",
+"type": "food",
+"name": "Hari Om Dhaba",
+"at": [
+73.776295,
+19.974869
+],
+"sample": false
+},
+{
+"id": "node/13479578054",
+"type": "police",
+"name": "Panchavato Karanja Police Chowky",
+"at": [
+73.794592,
+20.009745
+],
+"sample": false
+},
+{
+"id": "node/13483147867",
+"type": "food",
+"name": "Mahesh bhojanalay",
+"at": [
+73.530452,
+19.93268
+],
+"sample": false
+},
+{
+"id": "node/13483147868",
+"type": "food",
+"name": "Ambika bhojnalaya",
+"at": [
+73.530277,
+19.93267
+],
+"sample": false
+},
+{
+"id": "node/13483206112",
+"type": "water",
+"name": null,
+"at": [
+73.530582,
+19.931886
+],
+"sample": false
+},
+{
+"id": "node/13483206113",
+"type": "toilet",
+"name": null,
+"at": [
+73.531494,
+19.932649
+],
+"sample": false
+},
+{
+"id": "node/13484084970",
+"type": "toilet",
+"name": null,
+"at": [
+73.843643,
+19.946696
+],
+"sample": false
+},
+{
+"id": "node/13484505836",
+"type": "toilet",
+"name": null,
+"at": [
+73.790334,
+20.008023
+],
+"sample": false
+},
+{
+"id": "node/13484816619",
+"type": "water",
+"name": null,
+"at": [
+73.841898,
+19.944633
+],
+"sample": false
+},
+{
+"id": "node/13484816621",
+"type": "water",
+"name": null,
+"at": [
+73.841871,
+19.945789
+],
+"sample": false
+},
+{
+"id": "node/13484816623",
+"type": "water",
+"name": null,
+"at": [
+73.841781,
+19.945395
+],
+"sample": false
+},
+{
+"id": "node/13484816625",
+"type": "water",
+"name": null,
+"at": [
+73.841988,
+19.945015
+],
+"sample": false
+},
+{
+"id": "node/13484816626",
+"type": "water",
+"name": null,
+"at": [
+73.841952,
+19.946125
+],
+"sample": false
+},
+{
+"id": "node/13484816633",
+"type": "water",
+"name": null,
+"at": [
+73.842139,
+19.945739
+],
+"sample": false
+},
+{
+"id": "node/13484816636",
+"type": "water",
+"name": null,
+"at": [
+73.841691,
+19.94499
+],
+"sample": false
+},
+{
+"id": "node/13484816639",
+"type": "water",
+"name": null,
+"at": [
+73.842237,
+19.946058
+],
+"sample": false
+},
+{
+"id": "node/13484816651",
+"type": "water",
+"name": null,
+"at": [
+73.842044,
+19.945335
+],
+"sample": false
+},
+{
+"id": "node/13484816654",
+"type": "water",
+"name": null,
+"at": [
+73.84162,
+19.944661
+],
+"sample": false
+},
+{
+"id": "node/13517342781",
+"type": "water",
+"name": null,
+"at": [
+73.842015,
+19.946389
+],
+"sample": false
+},
+{
+"id": "node/13517342789",
+"type": "water",
+"name": null,
+"at": [
+73.842195,
+19.94699
+],
+"sample": false
+},
+{
+"id": "node/13517529113",
+"type": "food",
+"name": "A.J.S Pure Veg Restaurant",
+"at": [
+73.841961,
+19.947467
+],
+"sample": false
+},
+{
+"id": "node/13517529140",
+"type": "water",
+"name": null,
+"at": [
+73.84235,
+19.947916
+],
+"sample": false
+},
+{
+"id": "node/13517529154",
+"type": "water",
+"name": null,
+"at": [
+73.84249,
+19.94924
+],
+"sample": false
+},
+{
+"id": "node/13517529166",
+"type": "water",
+"name": null,
+"at": [
+73.842405,
+19.948907
+],
+"sample": false
+},
+{
+"id": "node/13517529183",
+"type": "water",
+"name": null,
+"at": [
+73.842529,
+19.948739
+],
+"sample": false
+},
+{
+"id": "node/13592973599",
+"type": "food",
+"name": "Burger King",
+"at": [
+73.770216,
+19.950101
+],
+"sample": false
+},
+{
+"id": "node/13646913719",
+"type": "parking",
+"name": null,
+"at": [
+73.787525,
+20.014878
+],
+"sample": false
+},
+{
+"id": "node/13808008528",
+"type": "hospital",
+"name": "Healing Hands Clinic - Nashik",
+"at": [
+73.766216,
+20.005073
+],
+"sample": false
+},
+{
+"id": "node/13951272388",
+"type": "hospital",
+"name": "Dr. Kasar Hospital & Maternity Home",
+"at": [
+73.837787,
+19.949948
+],
+"sample": false
+},
+{
+"id": "node/14021641887",
+"type": "hospital",
+"name": "Sudharm Hospital",
+"at": [
+73.802593,
+20.009187
+],
+"sample": false
+},
+{
+"id": "node/14170140861",
+"type": "water",
+"name": null,
+"at": [
+73.843073,
+19.946131
+],
+"sample": false
+},
+{
+"id": "node/14174385582",
+"type": "hospital",
+"name": "Savitribai Phule Hospital Sinner phata UPHC सावित्रीबाई फुले हॉस्पिटल सिन्नर phata",
+"at": [
+73.844936,
+19.946484
+],
+"sample": false
+},
+{
+"id": "node/1671908925",
+"type": "food",
+"name": "Vaibhav Gardens",
+"at": [
+73.805512,
+20.009639
+],
+"sample": false
+},
+{
+"id": "node/1671916246",
+"type": "hospital",
+"name": "MGV's KBH Dental College &  Hospital",
+"at": [
+73.803725,
+20.004348
+],
+"sample": false
+},
+{
+"id": "node/1671934805",
+"type": "food",
+"name": "Mainland China",
+"at": [
+73.785205,
+19.988033
+],
+"sample": false
+},
+{
+"id": "node/1671934808",
+"type": "food",
+"name": "Tandoor Junction",
+"at": [
+73.783841,
+19.987724
+],
+"sample": false
+},
+{
+"id": "node/1672906890",
+"type": "food",
+"name": "Mehfil",
+"at": [
+73.781475,
+19.982496
+],
+"sample": false
+},
+{
+"id": "node/2231614174",
+"type": "police",
+"name": "Sarkarwada Police Station, Gangapur Road",
+"at": [
+73.779722,
+20.005643
+],
+"sample": false
+},
+{
+"id": "node/2388107936",
+"type": "parking",
+"name": null,
+"at": [
+73.800651,
+19.997144
+],
+"sample": false
+},
+{
+"id": "node/2388108042",
+"type": "parking",
+"name": null,
+"at": [
+73.801584,
+19.996927
+],
+"sample": false
+},
+{
+"id": "node/2528526766",
+"type": "food",
+"name": "McDonald's",
+"at": [
+73.76638,
+20.005664
+],
+"sample": false
+},
+{
+"id": "node/3053872459",
+"type": "food",
+"name": "Chool",
+"at": [
+73.785112,
+19.986791
+],
+"sample": false
+},
+{
+"id": "node/3053925694",
+"type": "hospital",
+"name": "Dr Aware Hospital",
+"at": [
+73.777461,
+19.982609
+],
+"sample": false
+},
+{
+"id": "node/3053925695",
+"type": "hospital",
+"name": "Nahush Eye Hospital",
+"at": [
+73.777688,
+19.982711
+],
+"sample": false
+},
+{
+"id": "node/3318699534",
+"type": "food",
+"name": "Kulkarni's Pav Bhaji",
+"at": [
+73.786165,
+20.004452
+],
+"sample": false
+},
+{
+"id": "node/3657491857",
+"type": "parking",
+"name": null,
+"at": [
+73.782724,
+20.002222
+],
+"sample": false
+},
+{
+"id": "node/3996732528",
+"type": "hospital",
+"name": "Dr Bapaye Hospital",
+"at": [
+73.78269,
+19.999022
+],
+"sample": false
+},
+{
+"id": "node/4358920496",
+"type": "police",
+"name": "Upnagar Police Station",
+"at": [
+73.822852,
+19.967413
+],
+"sample": false
+},
+{
+"id": "node/4358922473",
+"type": "police",
+"name": "Nehru Nagar Police Station",
+"at": [
+73.825331,
+19.968522
+],
+"sample": false
+},
+{
+"id": "node/4757644922",
+"type": "hospital",
+"name": "Karandikar Hospital",
+"at": [
+73.776653,
+19.984407
+],
+"sample": false
+},
+{
+"id": "node/4846713525",
+"type": "food",
+"name": null,
+"at": [
+73.792058,
+20.005613
+],
+"sample": false
+},
+{
+"id": "node/4846713529",
+"type": "food",
+"name": "Kulkarni",
+"at": [
+73.786797,
+20.004336
+],
+"sample": false
+},
+{
+"id": "node/4846713531",
+"type": "food",
+"name": "Tadka",
+"at": [
+73.783938,
+20.004948
+],
+"sample": false
+},
+{
+"id": "node/4846713532",
+"type": "food",
+"name": "Meher",
+"at": [
+73.783869,
+20.004818
+],
+"sample": false
+},
+{
+"id": "node/4846713535",
+"type": "food",
+"name": null,
+"at": [
+73.784574,
+20.006302
+],
+"sample": false
+},
+{
+"id": "node/4846718921",
+"type": "food",
+"name": null,
+"at": [
+73.793597,
+20.005755
+],
+"sample": false
+},
+{
+"id": "node/4846718926",
+"type": "food",
+"name": "Anapoorna",
+"at": [
+73.785214,
+20.004721
+],
+"sample": false
+},
+{
+"id": "node/4846718927",
+"type": "food",
+"name": null,
+"at": [
+73.788914,
+20.004096
+],
+"sample": false
+},
+{
+"id": "node/4846719025",
+"type": "pharmacy",
+"name": "Wellness forever",
+"at": [
+73.784878,
+20.006662
+],
+"sample": false
+},
+{
+"id": "node/4846719026",
+"type": "food",
+"name": "Marina bay",
+"at": [
+73.785982,
+20.005301
+],
+"sample": false
+},
+{
+"id": "node/4849868123",
+"type": "food",
+"name": null,
+"at": [
+73.786128,
+20.00607
+],
+"sample": false
+},
+{
+"id": "node/4849868124",
+"type": "food",
+"name": "Cafe coffee day",
+"at": [
+73.790166,
+19.9976
+],
+"sample": false
+},
+{
+"id": "node/4849889221",
+"type": "food",
+"name": "Pulav & shakes",
+"at": [
+73.785079,
+20.006688
+],
+"sample": false
+},
+{
+"id": "node/4849889223",
+"type": "food",
+"name": "Pure veg thali",
+"at": [
+73.785977,
+20.005633
+],
+"sample": false
+},
+{
+"id": "node/4849889224",
+"type": "food",
+"name": "Non-veg",
+"at": [
+73.785949,
+20.005384
+],
+"sample": false
+},
+{
+"id": "node/4849889225",
+"type": "food",
+"name": "Haji darbar",
+"at": [
+73.790488,
+19.996875
+],
+"sample": false
+},
+{
+"id": "node/4849889226",
+"type": "water",
+"name": "Free",
+"at": [
+73.792443,
+20.008308
+],
+"sample": false
+},
+{
+"id": "node/4849889623",
+"type": "hospital",
+"name": "Dhadiwal Hospital",
+"at": [
+73.77919,
+19.996227
+],
+"sample": false
+},
+{
+"id": "node/5082012070",
+"type": "food",
+"name": "Kopa Kabana's",
+"at": [
+73.775907,
+20.004666
+],
+"sample": false
+},
+{
+"id": "node/660326541",
+"type": "toilet",
+"name": null,
+"at": [
+73.794334,
+20.004295
+],
+"sample": false
+},
+{
+"id": "node/7041055349",
+"type": "hospital",
+"name": "Dr. Suryawanshi Eye Hospital",
+"at": [
+73.779341,
+19.990838
+],
+"sample": false
+},
+{
+"id": "node/7042991453",
+"type": "hospital",
+"name": "Arihant Hospital, Nashik",
+"at": [
+73.784636,
+19.988587
+],
+"sample": false
+},
+{
+"id": "node/7043017175",
+"type": "hospital",
+"name": "Chopda Medicare & Research Centre Pvt. Ltd’s - Magnum Heart Institute",
+"at": [
+73.768949,
+20.006418
+],
+"sample": false
+},
+{
+"id": "node/7043617930",
+"type": "hospital",
+"name": "Lele Hospital and Research Center Pvt Ltd",
+"at": [
+73.77245,
+20.000917
+],
+"sample": false
+},
+{
+"id": "node/7044356003",
+"type": "hospital",
+"name": "Prasanna Balrugnalay and Research Centre",
+"at": [
+73.775514,
+20.003811
+],
+"sample": false
+},
+{
+"id": "node/7044490657",
+"type": "hospital",
+"name": "Vasan Eye Care Hospital, Nasik",
+"at": [
+73.785216,
+19.986992
+],
+"sample": false
+},
+{
+"id": "node/7045252536",
+"type": "hospital",
+"name": "Dr A.K.Pawar Institute of Obstetrics, Gynecology and Reproductive Medicine",
+"at": [
+73.783391,
+19.999692
+],
+"sample": false
+},
+{
+"id": "node/7045750041",
+"type": "hospital",
+"name": "Shreeya Hospital",
+"at": [
+73.782242,
+19.987973
+],
+"sample": false
+},
+{
+"id": "node/7045823769",
+"type": "hospital",
+"name": "Sushrut Hospital, Nashik",
+"at": [
+73.775271,
+20.002782
+],
+"sample": false
+},
+{
+"id": "node/7045917537",
+"type": "hospital",
+"name": "Muktai Hospital, Jalgaon",
+"at": [
+73.810624,
+19.977857
+],
+"sample": false
+},
+{
+"id": "node/7047817984",
+"type": "hospital",
+"name": "Suvichar Hospital Pvt. Ltd",
+"at": [
+73.802601,
+19.982691
+],
+"sample": false
+},
+{
+"id": "node/7047924965",
+"type": "hospital",
+"name": "Sunrise Hospital, Nashik",
+"at": [
+73.777614,
+20.000404
+],
+"sample": false
+},
+{
+"id": "node/7048040165",
+"type": "hospital",
+"name": "Indorewala ENT Hospital",
+"at": [
+73.781825,
+19.985816
+],
+"sample": false
+},
+{
+"id": "node/7048172476",
+"type": "hospital",
+"name": "Sudarshan Hospital",
+"at": [
+73.783566,
+19.992173
+],
+"sample": false
+},
+{
+"id": "node/7048425352",
+"type": "hospital",
+"name": "Shrinivas Multispeciality Hospital",
+"at": [
+73.7684,
+19.967571
+],
+"sample": false
+},
+{
+"id": "node/7048425359",
+"type": "hospital",
+"name": "Sukhamte Maternity Home",
+"at": [
+73.771112,
+20.013031
+],
+"sample": false
+},
+{
+"id": "node/7048498760",
+"type": "hospital",
+"name": "Dr Ganorkar Hospital",
+"at": [
+73.781834,
+19.988021
+],
+"sample": false
+},
+{
+"id": "node/7048504195",
+"type": "hospital",
+"name": "Sai Hospital ( Saphalya Pvt. Ltd.,)",
+"at": [
+73.775803,
+20.001689
+],
+"sample": false
+},
+{
+"id": "node/7048874945",
+"type": "hospital",
+"name": "Nasik Health Care and Research Centre Pvt.Ltd",
+"at": [
+73.789976,
+19.988475
+],
+"sample": false
+},
+{
+"id": "node/7048928936",
+"type": "hospital",
+"name": "Shree Saibaba Heart Insititue and Research Center Pvt. Ltd.",
+"at": [
+73.784149,
+19.999914
+],
+"sample": false
+},
+{
+"id": "node/7049050295",
+"type": "hospital",
+"name": "Supe Heart & Diabetics Hospital and Research C",
+"at": [
+73.786662,
+20.008235
+],
+"sample": false
+},
+{
+"id": "node/7049054304",
+"type": "hospital",
+"name": "Birla Super Speciality Eye Hospital and Lasik Centre",
+"at": [
+73.783225,
+19.997888
+],
+"sample": false
+},
+{
+"id": "node/7049154744",
+"type": "hospital",
+"name": "Barde Maternity Hospital",
+"at": [
+73.782072,
+19.980299
+],
+"sample": false
+},
+{
+"id": "node/7049188650",
+"type": "hospital",
+"name": "Chaitanya Nursing Home",
+"at": [
+73.785737,
+20.008917
+],
+"sample": false
+},
+{
+"id": "node/7049880700",
+"type": "hospital",
+"name": "Shraddha Eye Hospital",
+"at": [
+73.793244,
+20.010217
+],
+"sample": false
+},
+{
+"id": "node/7050280708",
+"type": "hospital",
+"name": "Sanjeevani Criticare and Research Centre Pvt Ltd",
+"at": [
+73.796675,
+20.014716
+],
+"sample": false
+},
+{
+"id": "node/7050321638",
+"type": "hospital",
+"name": "Sparsh Hospital",
+"at": [
+73.777252,
+20.005529
+],
+"sample": false
+},
+{
+"id": "node/7050624423",
+"type": "hospital",
+"name": "Dr. Upasani Maternity and Nursing Home",
+"at": [
+73.80553,
+20.012399
+],
+"sample": false
+},
+{
+"id": "node/7051137474",
+"type": "hospital",
+"name": "Usha Hospital, Nashik",
+"at": [
+73.777316,
+19.978135
+],
+"sample": false
+},
+{
+"id": "node/7051167330",
+"type": "hospital",
+"name": "Shinge Superspeciality Hospital",
+"at": [
+73.771119,
+19.99841
+],
+"sample": false
+},
+{
+"id": "node/7051342871",
+"type": "hospital",
+"name": "Kute Eye Hospital",
+"at": [
+73.779037,
+19.991714
+],
+"sample": false
+},
+{
+"id": "node/7052219779",
+"type": "hospital",
+"name": "City Care Hospital and Research Centre Pvt. Ltd",
+"at": [
+73.801666,
+19.987592
+],
+"sample": false
+},
+{
+"id": "node/7052491864",
+"type": "hospital",
+"name": "Chirayu Childrens Hospital",
+"at": [
+73.835717,
+19.95287
+],
+"sample": false
+},
+{
+"id": "node/7052774033",
+"type": "hospital",
+"name": "Dr.Pimprikar Hspital",
+"at": [
+73.776698,
+19.984501
+],
+"sample": false
+},
+{
+"id": "node/7052827600",
+"type": "hospital",
+"name": "Dr Paprikar Maternity and Nursing Home",
+"at": [
+73.83641,
+19.953116
+],
+"sample": false
+},
+{
+"id": "node/7053177461",
+"type": "hospital",
+"name": "Deepjyoti Hospital",
+"at": [
+73.775871,
+20.00183
+],
+"sample": false
+},
+{
+"id": "node/7053343857",
+"type": "hospital",
+"name": "Suyash Hospital",
+"at": [
+73.779708,
+19.989005
+],
+"sample": false
+},
+{
+"id": "node/7053517503",
+"type": "hospital",
+"name": "Rudra Hospital and Critical Care Centre",
+"at": [
+73.771152,
+20.002624
+],
+"sample": false
+},
+{
+"id": "node/7053694059",
+"type": "hospital",
+"name": "Surana Hospital - Nasik Road",
+"at": [
+73.834696,
+19.947673
+],
+"sample": false
+},
+{
+"id": "node/7054258883",
+"type": "hospital",
+"name": "Jai Hospital Pvt Ltd",
+"at": [
+73.774089,
+19.997324
+],
+"sample": false
+},
+{
+"id": "node/7054427560",
+"type": "hospital",
+"name": "Seeta Maternity and Surgical Nursing Home",
+"at": [
+73.785304,
+20.008138
+],
+"sample": false
+},
+{
+"id": "node/7054453176",
+"type": "hospital",
+"name": "Asha Kendra Hospital",
+"at": [
+73.819363,
+19.976531
+],
+"sample": false
+},
+{
+"id": "node/7054529046",
+"type": "hospital",
+"name": "Life Care Hospital, Nashik",
+"at": [
+73.773046,
+19.972438
+],
+"sample": false
+},
+{
+"id": "node/7054657060",
+"type": "hospital",
+"name": "Trupti Hospital, Nashik",
+"at": [
+73.779155,
+19.990562
+],
+"sample": false
+},
+{
+"id": "node/7054918904",
+"type": "hospital",
+"name": "Ramalayam Hospital",
+"at": [
+73.794872,
+20.010797
+],
+"sample": false
+},
+{
+"id": "node/7055243562",
+"type": "hospital",
+"name": "Vijay Nursing Home,Nashik",
+"at": [
+73.768898,
+20.008941
+],
+"sample": false
+},
+{
+"id": "node/7059172359",
+"type": "hospital",
+"name": "Sanskriti Multi Speciality Hospital",
+"at": [
+73.789965,
+19.987804
+],
+"sample": false
+},
+{
+"id": "node/7059172368",
+"type": "hospital",
+"name": "Suman Hospital, Nashik",
+"at": [
+73.76749,
+19.966504
+],
+"sample": false
+},
+{
+"id": "node/7063077072",
+"type": "hospital",
+"name": "Ayush Hospital",
+"at": [
+73.78465,
+20.005792
+],
+"sample": false
+},
+{
+"id": "node/7063805493",
+"type": "hospital",
+"name": "Surya Multispeciality Hospitals Pvt. Ltd.",
+"at": [
+73.796266,
+20.010989
+],
+"sample": false
+},
+{
+"id": "node/7063808914",
+"type": "hospital",
+"name": "Vidya Vikas Hospital",
+"at": [
+73.767226,
+20.01113
+],
+"sample": false
+},
+{
+"id": "node/7063909897",
+"type": "hospital",
+"name": "Karandikar Hospital and Research Centre",
+"at": [
+73.777087,
+19.984284
+],
+"sample": false
+},
+{
+"id": "node/7063909914",
+"type": "hospital",
+"name": "Shivam Eye Care Center",
+"at": [
+73.773848,
+20.007108
+],
+"sample": false
+},
+{
+"id": "node/7064556053",
+"type": "hospital",
+"name": "Nirgude Nursing Home",
+"at": [
+73.841777,
+19.975433
+],
+"sample": false
+},
+{
+"id": "node/7065561514",
+"type": "hospital",
+"name": "Surya Nursing Home, Nashik",
+"at": [
+73.835866,
+19.95362
+],
+"sample": false
+},
+{
+"id": "node/7066505732",
+"type": "hospital",
+"name": "Shreeji Hospital, Nashik",
+"at": [
+73.779947,
+19.996438
+],
+"sample": false
+},
+{
+"id": "node/7066505757",
+"type": "hospital",
+"name": "Chiranjeev Hospital, Nashik",
+"at": [
+73.780053,
+19.988874
+],
+"sample": false
+},
+{
+"id": "node/7067133433",
+"type": "hospital",
+"name": "Bhaskar Ent Hospital",
+"at": [
+73.780041,
+19.989023
+],
+"sample": false
+},
+{
+"id": "node/7067540925",
+"type": "hospital",
+"name": "Dr Lads Navjeevan Hospital Pvt Ltd",
+"at": [
+73.779446,
+19.988858
+],
+"sample": false
+},
+{
+"id": "node/7070136219",
+"type": "hospital",
+"name": "Torne Ent Hospital",
+"at": [
+73.779712,
+19.989584
+],
+"sample": false
+},
+{
+"id": "node/7070157969",
+"type": "hospital",
+"name": "Sushil Surgical Nursing Home and Video Endoscopy Centre",
+"at": [
+73.769462,
+20.010369
+],
+"sample": false
+},
+{
+"id": "node/7070361992",
+"type": "hospital",
+"name": "Vidula Nursing Home & Fertility Clinic",
+"at": [
+73.775161,
+20.005686
+],
+"sample": false
+},
+{
+"id": "node/7070517391",
+"type": "hospital",
+"name": "Anand Hospital and Nursing Home",
+"at": [
+73.786681,
+19.972578
+],
+"sample": false
+},
+{
+"id": "node/7070668451",
+"type": "hospital",
+"name": "Sukhakarta Rugnalaya",
+"at": [
+73.794674,
+20.011801
+],
+"sample": false
+},
+{
+"id": "node/7070710004",
+"type": "hospital",
+"name": "Ahura Maternity Hospital",
+"at": [
+73.784189,
+19.996137
+],
+"sample": false
+},
+{
+"id": "node/7073687637",
+"type": "hospital",
+"name": "Criticare Hospital For Children",
+"at": [
+73.839176,
+19.959247
+],
+"sample": false
+},
+{
+"id": "node/7073765601",
+"type": "hospital",
+"name": "Ashwini Accident Multi Speciality Hospital",
+"at": [
+73.777478,
+19.987054
+],
+"sample": false
+},
+{
+"id": "node/7073799784",
+"type": "hospital",
+"name": "Nashikroad Multispeciality Hospital",
+"at": [
+73.837569,
+19.950382
+],
+"sample": false
+},
+{
+"id": "node/7073893583",
+"type": "hospital",
+"name": "Dr.Sandip A.Kotwal",
+"at": [
+73.802525,
+19.995208
+],
+"sample": false
+},
+{
+"id": "node/7073909325",
+"type": "hospital",
+"name": "Vijan Cardiac and Criticare Centre",
+"at": [
+73.766666,
+20.005228
+],
+"sample": false
+},
+{
+"id": "node/7073944672",
+"type": "hospital",
+"name": "Panchavati Hospital and Research Centre",
+"at": [
+73.771385,
+20.002269
+],
+"sample": false
+},
+{
+"id": "node/7073949820",
+"type": "hospital",
+"name": "New National Hospital",
+"at": [
+73.794214,
+19.990611
+],
+"sample": false
+},
+{
+"id": "node/7075571881",
+"type": "hospital",
+"name": "Curie Manavata Cancer Centre",
+"at": [
+73.783166,
+19.989726
+],
+"sample": false
+},
+{
+"id": "node/7079665719",
+"type": "hospital",
+"name": "Navkar Eye Clinic",
+"at": [
+73.773483,
+20.002242
+],
+"sample": false
+},
+{
+"id": "node/7079665751",
+"type": "hospital",
+"name": "Janak Hospital, Nashik",
+"at": [
+73.776946,
+19.981759
+],
+"sample": false
+},
+{
+"id": "node/7079665758",
+"type": "hospital",
+"name": "Vimal Maternity and General Hosp",
+"at": [
+73.780348,
+19.996723
+],
+"sample": false
+},
+{
+"id": "node/7080205252",
+"type": "hospital",
+"name": "Siddhi Vinayak Hospital, Nashik",
+"at": [
+73.778019,
+20.005593
+],
+"sample": false
+},
+{
+"id": "node/7080205271",
+"type": "hospital",
+"name": "Thakar Hospital",
+"at": [
+73.781894,
+19.985868
+],
+"sample": false
+},
+{
+"id": "node/7081227381",
+"type": "hospital",
+"name": "Om Hospital",
+"at": [
+73.836091,
+19.952762
+],
+"sample": false
+},
+{
+"id": "node/7081965751",
+"type": "hospital",
+"name": "Gujarathi Hospital",
+"at": [
+73.835281,
+19.958432
+],
+"sample": false
+},
+{
+"id": "node/7082579558",
+"type": "hospital",
+"name": "Vatshalya Maternity Hospital and Infertility Clinic",
+"at": [
+73.765929,
+19.964658
+],
+"sample": false
+},
+{
+"id": "node/7082623473",
+"type": "hospital",
+"name": "Vishwesh Childrens Hospital",
+"at": [
+73.779046,
+19.988134
+],
+"sample": false
+},
+{
+"id": "node/7082650565",
+"type": "hospital",
+"name": "Shushrusha Hospital, Nashik",
+"at": [
+73.821307,
+19.969819
+],
+"sample": false
+},
+{
+"id": "node/7083324284",
+"type": "hospital",
+"name": "Dhanvantari Hospital",
+"at": [
+73.776702,
+19.998457
+],
+"sample": false
+},
+{
+"id": "node/7085383682",
+"type": "hospital",
+"name": "Micky Mouse Child Clinic and Hospital",
+"at": [
+73.775268,
+20.005959
+],
+"sample": false
+},
+{
+"id": "node/7085685380",
+"type": "hospital",
+"name": "Jairam Hospitals and Research Centre Pvt Ltd",
+"at": [
+73.838624,
+19.95105
+],
+"sample": false
+},
+{
+"id": "node/7086149989",
+"type": "hospital",
+"name": "Dr. Bhawsar Nursing Home",
+"at": [
+73.784506,
+20.008124
+],
+"sample": false
+},
+{
+"id": "node/7229411034",
+"type": "hospital",
+"name": "NSKMC Panchak Hospital",
+"at": [
+73.849273,
+19.986453
+],
+"sample": false
+},
+{
+"id": "node/7229411035",
+"type": "hospital",
+"name": "Rural Hospital, Trimbak",
+"at": [
+73.532509,
+19.933607
+],
+"sample": false
+},
+{
+"id": "node/7229411046",
+"type": "hospital",
+"name": "Samarth General Hospital",
+"at": [
+73.768162,
+19.967341
+],
+"sample": false
+},
+{
+"id": "node/7649608306",
+"type": "hospital",
+"name": "Shatayu Homeopathic Clinic",
+"at": [
+73.844007,
+20.019513
+],
+"sample": false
+},
+{
+"id": "node/7649608311",
+"type": "hospital",
+"name": "Kaivalya Clinic",
+"at": [
+73.840217,
+19.977303
+],
+"sample": false
+},
+{
+"id": "node/7649608318",
+"type": "hospital",
+"name": "Shree Sankalp Hospital",
+"at": [
+73.834358,
+19.948003
+],
+"sample": false
+},
+{
+"id": "node/7649608319",
+"type": "hospital",
+"name": "Jadhav Hospital",
+"at": [
+73.830658,
+19.950545
+],
+"sample": false
+},
+{
+"id": "node/7649608320",
+"type": "hospital",
+"name": "Akshay Hospital",
+"at": [
+73.833422,
+19.961164
+],
+"sample": false
+},
+{
+"id": "node/7649608322",
+"type": "hospital",
+"name": "Shivtara Clinic",
+"at": [
+73.843295,
+20.019371
+],
+"sample": false
+},
+{
+"id": "node/7649608326",
+"type": "hospital",
+"name": "Mogal Hospital",
+"at": [
+73.838324,
+19.958211
+],
+"sample": false
+},
+{
+"id": "node/7649608330",
+"type": "hospital",
+"name": "Omkar Hospital",
+"at": [
+73.836082,
+19.953202
+],
+"sample": false
+},
+{
+"id": "node/7649608333",
+"type": "hospital",
+"name": "Sanjeevani Dental and Accident Hospital",
+"at": [
+73.836886,
+19.950332
+],
+"sample": false
+},
+{
+"id": "node/7649608335",
+"type": "hospital",
+"name": "Muthal Hospital",
+"at": [
+73.832596,
+19.951081
+],
+"sample": false
+},
+{
+"id": "node/7649608338",
+"type": "hospital",
+"name": "Vedant ENT Clinic",
+"at": [
+73.835473,
+19.952831
+],
+"sample": false
+},
+{
+"id": "node/7649608340",
+"type": "hospital",
+"name": "New Life Hospital",
+"at": [
+73.841788,
+19.976281
+],
+"sample": false
+},
+{
+"id": "node/7649608342",
+"type": "hospital",
+"name": "Sai Seva Children Hospital",
+"at": [
+73.838548,
+19.95026
+],
+"sample": false
+},
+{
+"id": "node/7649608345",
+"type": "hospital",
+"name": "Jeevan Jyoti Hospital",
+"at": [
+73.8337,
+19.970342
+],
+"sample": false
+},
+{
+"id": "node/7649608355",
+"type": "hospital",
+"name": "Suman Hospital",
+"at": [
+73.823735,
+19.957907
+],
+"sample": false
+},
+{
+"id": "node/7649608356",
+"type": "hospital",
+"name": "Dr. Ahire's Anand Hospital",
+"at": [
+73.847253,
+20.018936
+],
+"sample": false
+},
+{
+"id": "node/7649608359",
+"type": "hospital",
+"name": "Vaishali Hospital",
+"at": [
+73.82612,
+20.011002
+],
+"sample": false
+},
+{
+"id": "node/7649608360",
+"type": "hospital",
+"name": "Anurag Children Hospital",
+"at": [
+73.826325,
+20.009716
+],
+"sample": false
+},
+{
+"id": "node/7649608362",
+"type": "hospital",
+"name": "Shree Swami Samarth Hospital",
+"at": [
+73.841828,
+19.975659
+],
+"sample": false
+},
+{
+"id": "node/7649608363",
+"type": "hospital",
+"name": "Dr. Rakesh Tiwari Hospital",
+"at": [
+73.83164,
+19.950375
+],
+"sample": false
+},
+{
+"id": "node/7649608365",
+"type": "hospital",
+"name": "Divya Jyot Hospital",
+"at": [
+73.834426,
+19.947736
+],
+"sample": false
+},
+{
+"id": "node/7649608366",
+"type": "hospital",
+"name": "Medicare Multispeciality Hospital",
+"at": [
+73.835853,
+19.952837
+],
+"sample": false
+},
+{
+"id": "node/7649608367",
+"type": "hospital",
+"name": "Janki Maternity Home",
+"at": [
+73.835666,
+19.947698
+],
+"sample": false
+},
+{
+"id": "node/7649608369",
+"type": "hospital",
+"name": "Shree Siddhivinayak Hospital",
+"at": [
+73.837586,
+19.947215
+],
+"sample": false
+},
+{
+"id": "node/7649608372",
+"type": "hospital",
+"name": "Nandurkar Hospital",
+"at": [
+73.840851,
+19.972438
+],
+"sample": false
+},
+{
+"id": "node/7655439012",
+"type": "hospital",
+"name": "Spandan Hospital",
+"at": [
+73.776198,
+19.998867
+],
+"sample": false
+},
+{
+"id": "node/7655439013",
+"type": "hospital",
+"name": "Gogate Clinics",
+"at": [
+73.787208,
+20.004485
+],
+"sample": false
+},
+{
+"id": "node/7655439014",
+"type": "hospital",
+"name": "Ashirwad Nursing Home",
+"at": [
+73.781978,
+19.965107
+],
+"sample": false
+},
+{
+"id": "node/7655439018",
+"type": "hospital",
+"name": "Safafalya Hospital",
+"at": [
+73.774536,
+20.003703
+],
+"sample": false
+},
+{
+"id": "node/7655439019",
+"type": "hospital",
+"name": "Bora Hospital",
+"at": [
+73.777697,
+19.967902
+],
+"sample": false
+},
+{
+"id": "node/7655439020",
+"type": "hospital",
+"name": "Super Specialist Hospital",
+"at": [
+73.806428,
+20.009976
+],
+"sample": false
+},
+{
+"id": "node/7655439021",
+"type": "hospital",
+"name": "Unique Clinic",
+"at": [
+73.797839,
+19.991919
+],
+"sample": false
+},
+{
+"id": "node/7655439022",
+"type": "hospital",
+"name": "Skinerella Clinic",
+"at": [
+73.771177,
+20.001798
+],
+"sample": false
+},
+{
+"id": "node/7655439023",
+"type": "hospital",
+"name": "Optimus Hospital",
+"at": [
+73.775713,
+19.990491
+],
+"sample": false
+},
+{
+"id": "node/7655439024",
+"type": "hospital",
+"name": "Nasim Hospital",
+"at": [
+73.789594,
+19.999808
+],
+"sample": false
+},
+{
+"id": "node/7655439026",
+"type": "hospital",
+"name": "Naik Hospital",
+"at": [
+73.800939,
+19.989747
+],
+"sample": false
+},
+{
+"id": "node/7655439027",
+"type": "hospital",
+"name": "Vimal Hospital",
+"at": [
+73.783338,
+19.990643
+],
+"sample": false
+},
+{
+"id": "node/7655439028",
+"type": "hospital",
+"name": "Jyoti Clinic",
+"at": [
+73.776027,
+20.005829
+],
+"sample": false
+},
+{
+"id": "node/7655439029",
+"type": "hospital",
+"name": "Sonawane Heart Care Hospital",
+"at": [
+73.778243,
+19.99137
+],
+"sample": false
+},
+{
+"id": "node/7655439030",
+"type": "hospital",
+"name": "Dhadiwal Hospital",
+"at": [
+73.780089,
+19.996597
+],
+"sample": false
+},
+{
+"id": "node/7655439032",
+"type": "hospital",
+"name": "Vedant Hospital",
+"at": [
+73.779366,
+19.991552
+],
+"sample": false
+},
+{
+"id": "node/7655439033",
+"type": "hospital",
+"name": "Supreme Maternity Hospital and Laproscopy Centre",
+"at": [
+73.76905,
+20.006382
+],
+"sample": false
+},
+{
+"id": "node/7655439035",
+"type": "hospital",
+"name": "Shree Yash Hospital",
+"at": [
+73.779099,
+19.977249
+],
+"sample": false
+},
+{
+"id": "node/7655439036",
+"type": "hospital",
+"name": "Shraddha Piles Hospital",
+"at": [
+73.799629,
+19.990776
+],
+"sample": false
+},
+{
+"id": "node/7655439037",
+"type": "hospital",
+"name": "Nelson Memorial Children's Hospital Private Limited",
+"at": [
+73.777535,
+19.988337
+],
+"sample": false
+},
+{
+"id": "node/7655439038",
+"type": "hospital",
+"name": "Apollo Clinic",
+"at": [
+73.782606,
+19.984628
+],
+"sample": false
+},
+{
+"id": "node/7655439039",
+"type": "hospital",
+"name": "Aghor Hospital",
+"at": [
+73.777323,
+19.981183
+],
+"sample": false
+},
+{
+"id": "node/7655439040",
+"type": "hospital",
+"name": "Sopan Hospital & Neurology Institute",
+"at": [
+73.779042,
+19.991348
+],
+"sample": false
+},
+{
+"id": "node/7655439041",
+"type": "hospital",
+"name": "Ahirrao Hospital",
+"at": [
+73.805973,
+20.009831
+],
+"sample": false
+},
+{
+"id": "node/7655439042",
+"type": "hospital",
+"name": "Mayara Maternity Hospital",
+"at": [
+73.778686,
+19.988176
+],
+"sample": false
+},
+{
+"id": "node/7655439044",
+"type": "hospital",
+"name": "Hope Cancer Clinic",
+"at": [
+73.821087,
+20.00771
+],
+"sample": false
+},
+{
+"id": "node/7655439045",
+"type": "hospital",
+"name": "Ramole Eye Hospital",
+"at": [
+73.768236,
+19.999433
+],
+"sample": false
+},
+{
+"id": "node/7655439046",
+"type": "hospital",
+"name": "Deogaonkar Hospital",
+"at": [
+73.777862,
+20.005054
+],
+"sample": false
+},
+{
+"id": "node/7655439047",
+"type": "hospital",
+"name": "Geetha Children's Hospital",
+"at": [
+73.775915,
+20.004984
+],
+"sample": false
+},
+{
+"id": "node/7655439048",
+"type": "hospital",
+"name": "More Hospital",
+"at": [
+73.804476,
+19.995133
+],
+"sample": false
+},
+{
+"id": "node/7655439049",
+"type": "hospital",
+"name": "Arihant Poly Clinic",
+"at": [
+73.77623,
+20.004903
+],
+"sample": false
+},
+{
+"id": "node/7655439050",
+"type": "hospital",
+"name": "Dr. Sakhla's Chest Care Clinic",
+"at": [
+73.775589,
+19.998062
+],
+"sample": false
+},
+{
+"id": "node/7655439051",
+"type": "hospital",
+"name": "Chopda Hospital",
+"at": [
+73.797022,
+20.015042
+],
+"sample": false
+},
+{
+"id": "node/7655439054",
+"type": "hospital",
+"name": "Shri Krushna Maternity Hospital",
+"at": [
+73.798742,
+19.98369
+],
+"sample": false
+},
+{
+"id": "node/7655439055",
+"type": "hospital",
+"name": "Manas Hospital",
+"at": [
+73.777028,
+19.988881
+],
+"sample": false
+},
+{
+"id": "node/7655439058",
+"type": "hospital",
+"name": "Chetna Hospital",
+"at": [
+73.809342,
+19.992072
+],
+"sample": false
+},
+{
+"id": "node/7655439061",
+"type": "hospital",
+"name": "Shri Hari Hospital",
+"at": [
+73.797526,
+19.982915
+],
+"sample": false
+},
+{
+"id": "node/7655439062",
+"type": "hospital",
+"name": "Saru Hospital",
+"at": [
+73.778208,
+19.988147
+],
+"sample": false
+},
+{
+"id": "node/7655439063",
+"type": "hospital",
+"name": "Barwe Clinic",
+"at": [
+73.78599,
+20.005383
+],
+"sample": false
+},
+{
+"id": "node/7655439064",
+"type": "hospital",
+"name": "Sahara Hospital",
+"at": [
+73.795949,
+20.014527
+],
+"sample": false
+},
+{
+"id": "node/7655439065",
+"type": "hospital",
+"name": "Shree Sai Clinic",
+"at": [
+73.805193,
+20.012495
+],
+"sample": false
+},
+{
+"id": "node/7655439067",
+"type": "hospital",
+"name": "Shraddha Hospital And Maternity Home",
+"at": [
+73.769792,
+20.003028
+],
+"sample": false
+},
+{
+"id": "node/7655439069",
+"type": "hospital",
+"name": "Rainbow Hospital",
+"at": [
+73.780092,
+19.991668
+],
+"sample": false
+},
+{
+"id": "node/7655439070",
+"type": "hospital",
+"name": "Relief Gastro Care Clinic",
+"at": [
+73.782446,
+19.990639
+],
+"sample": false
+},
+{
+"id": "node/7655439071",
+"type": "hospital",
+"name": "Shivom Hospital",
+"at": [
+73.786367,
+19.97212
+],
+"sample": false
+},
+{
+"id": "node/7655439072",
+"type": "hospital",
+"name": "Shree Hospital",
+"at": [
+73.769807,
+19.964226
+],
+"sample": false
+},
+{
+"id": "node/7655439073",
+"type": "hospital",
+"name": "Navkar Hospital",
+"at": [
+73.779444,
+19.982545
+],
+"sample": false
+},
+{
+"id": "node/7655439074",
+"type": "hospital",
+"name": "Chaitanya Hospital & Research Centre Private limited",
+"at": [
+73.771408,
+20.00256
+],
+"sample": false
+},
+{
+"id": "node/7655439077",
+"type": "hospital",
+"name": "Wellcare Hospital",
+"at": [
+73.778253,
+19.991338
+],
+"sample": false
+},
+{
+"id": "node/7655439078",
+"type": "hospital",
+"name": "Spandan Clinic",
+"at": [
+73.804055,
+20.011074
+],
+"sample": false
+},
+{
+"id": "node/7655439079",
+"type": "hospital",
+"name": "Sankalecha Hospital",
+"at": [
+73.780953,
+19.983496
+],
+"sample": false
+},
+{
+"id": "node/7655439080",
+"type": "hospital",
+"name": "Fortune Multispeciality Hospital and Research Centre",
+"at": [
+73.785933,
+19.987582
+],
+"sample": false
+},
+{
+"id": "node/7655439081",
+"type": "hospital",
+"name": "Kilbil Children Hospital",
+"at": [
+73.783488,
+19.991184
+],
+"sample": false
+},
+{
+"id": "node/7655439082",
+"type": "hospital",
+"name": "Ashoka Medicover Hospitals",
+"at": [
+73.791407,
+19.973565
+],
+"sample": false
+},
+{
+"id": "node/7655439083",
+"type": "hospital",
+"name": "Sai Seva Superspeciality Hospital",
+"at": [
+73.805806,
+20.009822
+],
+"sample": false
+},
+{
+"id": "node/7655439084",
+"type": "hospital",
+"name": "M H Pawar Hospital",
+"at": [
+73.786661,
+19.972594
+],
+"sample": false
+},
+{
+"id": "node/7655439085",
+"type": "hospital",
+"name": "Homeopathic Clinic",
+"at": [
+73.804721,
+19.99274
+],
+"sample": false
+},
+{
+"id": "node/7655439091",
+"type": "hospital",
+"name": "Malpani Maternity Hospital",
+"at": [
+73.766751,
+20.004173
+],
+"sample": false
+},
+{
+"id": "node/7655439092",
+"type": "hospital",
+"name": "Gondhale Hospital ENT, Eye & Maternity Home",
+"at": [
+73.801884,
+19.984143
+],
+"sample": false
+},
+{
+"id": "node/7655439094",
+"type": "hospital",
+"name": "Mehta Hospital",
+"at": [
+73.772854,
+20.000301
+],
+"sample": false
+},
+{
+"id": "node/7655439095",
+"type": "hospital",
+"name": "Little Angels Child Clinic",
+"at": [
+73.769521,
+20.003107
+],
+"sample": false
+},
+{
+"id": "node/7655439096",
+"type": "hospital",
+"name": "Yash Hospital",
+"at": [
+73.803426,
+19.995506
+],
+"sample": false
+},
+{
+"id": "node/7655439097",
+"type": "hospital",
+"name": "Apex Wellness Rishikesh Hospital",
+"at": [
+73.775796,
+20.005858
+],
+"sample": false
+},
+{
+"id": "node/7655439098",
+"type": "hospital",
+"name": "Snehal Hospital",
+"at": [
+73.766855,
+19.973059
+],
+"sample": false
+},
+{
+"id": "node/7655439099",
+"type": "hospital",
+"name": "Dr. Kadale Baba Hospital",
+"at": [
+73.809614,
+19.993564
+],
+"sample": false
+},
+{
+"id": "node/7655439100",
+"type": "hospital",
+"name": "Panacea Clinic",
+"at": [
+73.771812,
+20.007419
+],
+"sample": false
+},
+{
+"id": "node/7655439101",
+"type": "hospital",
+"name": "Shatayushi Hospital",
+"at": [
+73.786438,
+19.974059
+],
+"sample": false
+},
+{
+"id": "node/7655439102",
+"type": "hospital",
+"name": "Prapti Women's Hospital",
+"at": [
+73.777873,
+19.988273
+],
+"sample": false
+},
+{
+"id": "node/7655439103",
+"type": "hospital",
+"name": "Shivsmit Clinic",
+"at": [
+73.803225,
+19.979928
+],
+"sample": false
+},
+{
+"id": "node/7655439104",
+"type": "hospital",
+"name": "Leelavati Hospital & Research Centre",
+"at": [
+73.796436,
+20.010915
+],
+"sample": false
+},
+{
+"id": "node/7852745762",
+"type": "food",
+"name": "Samradni Caterers",
+"at": [
+73.783111,
+19.980408
+],
+"sample": false
+},
+{
+"id": "node/9202558231",
+"type": "hospital",
+"name": "Care Clinics",
+"at": [
+73.804407,
+19.980184
+],
+"sample": false
+},
+{
+"id": "node/9844129598",
+"type": "hospital",
+"name": "Atlas Spine Clinic",
+"at": [
+73.780128,
+19.989101
+],
+"sample": false
+},
+{
+"id": "way/1226534750",
+"type": "toilet",
+"name": null,
+"at": [
+73.778921,
+19.994718
+],
+"sample": false
+},
+{
+"id": "way/1336403081",
+"type": "food",
+"name": "Shanghai Chinese",
+"at": [
+73.819298,
+19.96791
+],
+"sample": false
+},
+{
+"id": "way/1466082839",
+"type": "hospital",
+"name": "Shatabdi Super Speciality Hospital",
+"at": [
+73.784052,
+19.988205
+],
+"sample": false
+},
+{
+"id": "way/1466135595",
+"type": "hospital",
+"name": "Sudarshan Hospital",
+"at": [
+73.782291,
+19.992075
+],
+"sample": false
+},
+{
+"id": "way/1466145716",
+"type": "hospital",
+"name": "NSKMC JDC Bytco Hospital-(D)",
+"at": [
+73.838006,
+19.948577
+],
+"sample": false
+},
+{
+"id": "way/1466151420",
+"type": "parking",
+"name": null,
+"at": [
+73.793779,
+20.004922
+],
+"sample": false
+},
+{
+"id": "way/1466151423",
+"type": "parking",
+"name": null,
+"at": [
+73.792727,
+20.00503
+],
+"sample": false
+},
+{
+"id": "way/1466151424",
+"type": "parking",
+"name": null,
+"at": [
+73.792352,
+20.006056
+],
+"sample": false
+},
+{
+"id": "way/1466151425",
+"type": "parking",
+"name": null,
+"at": [
+73.79193,
+20.006742
+],
+"sample": false
+},
+{
+"id": "way/1466151426",
+"type": "parking",
+"name": null,
+"at": [
+73.791997,
+20.006881
+],
+"sample": false
+},
+{
+"id": "way/1466151430",
+"type": "parking",
+"name": null,
+"at": [
+73.793398,
+20.004979
+],
+"sample": false
+},
+{
+"id": "way/1466151433",
+"type": "hospital",
+"name": "Dr Zakir Hussain Hospital",
+"at": [
+73.799296,
+19.995977
+],
+"sample": false
+},
+{
+"id": "way/1466176698",
+"type": "hospital",
+"name": "Tulasi Eye Hospital",
+"at": [
+73.798472,
+19.986307
+],
+"sample": false
+},
+{
+"id": "way/1466462299",
+"type": "parking",
+"name": null,
+"at": [
+73.764682,
+20.001249
+],
+"sample": false
+},
+{
+"id": "way/1466555423",
+"type": "hospital",
+"name": "Civil Hospital, Nashik",
+"at": [
+73.778089,
+19.997323
+],
+"sample": false
+},
+{
+"id": "way/1466557399",
+"type": "hospital",
+"name": "Soham Hospital and Medical Foundation Pvt. Ltd.",
+"at": [
+73.776392,
+20.000611
+],
+"sample": false
+},
+{
+"id": "way/1466572181",
+"type": "hospital",
+"name": "Wockhardt Hospitals",
+"at": [
+73.790443,
+19.991557
+],
+"sample": false
+},
+{
+"id": "way/1466572188",
+"type": "hospital",
+"name": "Suryodaya Hospital",
+"at": [
+73.793621,
+19.993714
+],
+"sample": false
+},
+{
+"id": "way/1466572195",
+"type": "hospital",
+"name": "Metro Hospital",
+"at": [
+73.793787,
+19.991051
+],
+"sample": false
+},
+{
+"id": "way/1466572199",
+"type": "hospital",
+"name": "Sahyadri Speciality Hospital",
+"at": [
+73.793482,
+19.989274
+],
+"sample": false
+},
+{
+"id": "way/1469202263",
+"type": "parking",
+"name": null,
+"at": [
+73.792484,
+20.005019
+],
+"sample": false
+},
+{
+"id": "way/1469375505",
+"type": "hospital",
+"name": "Sujata Birla Hospital and Medical Research Centre",
+"at": [
+73.831038,
+19.959703
+],
+"sample": false
+},
+{
+"id": "way/1469375507",
+"type": "hospital",
+"name": "Indian Security Press Hospital",
+"at": [
+73.825416,
+19.964283
+],
+"sample": false
+},
+{
+"id": "way/1470231894",
+"type": "hospital",
+"name": null,
+"at": [
+73.847431,
+19.947329
+],
+"sample": false
+},
+{
+"id": "way/1470352107",
+"type": "parking",
+"name": null,
+"at": [
+73.789795,
+20.00864
+],
+"sample": false
+},
+{
+"id": "way/1470386189",
+"type": "police",
+"name": null,
+"at": [
+73.842589,
+19.946456
+],
+"sample": false
+},
+{
+"id": "way/1470386192",
+"type": "parking",
+"name": null,
+"at": [
+73.841205,
+19.947922
+],
+"sample": false
+},
+{
+"id": "way/1470387638",
+"type": "toilet",
+"name": null,
+"at": [
+73.841931,
+19.94485
+],
+"sample": false
+},
+{
+"id": "way/1470387639",
+"type": "parking",
+"name": null,
+"at": [
+73.841329,
+19.946458
+],
+"sample": false
+},
+{
+"id": "way/1471433400",
+"type": "parking",
+"name": null,
+"at": [
+73.79146,
+20.008521
+],
+"sample": false
+},
+{
+"id": "way/1471433401",
+"type": "toilet",
+"name": null,
+"at": [
+73.792086,
+20.008902
+],
+"sample": false
+},
+{
+"id": "way/1471585114",
+"type": "hospital",
+"name": "NSKMC Indira Gandhi Hospital",
+"at": [
+73.795487,
+20.009887
+],
+"sample": false
+},
+{
+"id": "way/1471883313",
+"type": "hospital",
+"name": "Apollo Hospitals",
+"at": [
+73.816093,
+20.012062
+],
+"sample": false
+},
+{
+"id": "way/1473410583",
+"type": "police",
+"name": null,
+"at": [
+73.841854,
+19.947008
+],
+"sample": false
+},
+{
+"id": "way/1473410589",
+"type": "toilet",
+"name": null,
+"at": [
+73.842631,
+19.949157
+],
+"sample": false
+},
+{
+"id": "way/1533201645",
+"type": "parking",
+"name": null,
+"at": [
+73.536367,
+19.937169
+],
+"sample": false
+},
+{
+"id": "way/229989310",
+"type": "hospital",
+"name": "Sadguru Hospital",
+"at": [
+73.802849,
+20.009309
+],
+"sample": false
+},
+{
+"id": "way/229989763",
+"type": "hospital",
+"name": null,
+"at": [
+73.803714,
+20.00433
+],
+"sample": false
+},
+{
+"id": "way/325219308",
+"type": "hospital",
+"name": "Rajebahadur Hospital and Research Centre Pvt. Ltd.",
+"at": [
+73.787024,
+20.002751
+],
+"sample": false
+},
+{
+"id": "way/406898492",
+"type": "parking",
+"name": "Kalidas Kala Mandir Parking",
+"at": [
+73.784672,
+19.999337
+],
+"sample": false
+},
+{
+"id": "way/51688225",
+"type": "parking",
+"name": null,
+"at": [
+73.530605,
+19.935679
+],
+"sample": false
+},
+{
+"id": "way/819109649",
+"type": "hospital",
+"name": "Matoshree Hospital",
+"at": [
+73.838199,
+19.950459
+],
+"sample": false
+}
+]

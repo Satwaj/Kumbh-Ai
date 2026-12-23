@@ -7,7 +7,14 @@ from starlette.exceptions import HTTPException
 
 log = logging.getLogger(__name__)
 
-CODES = {401: "not_signed_in", 403: "not_allowed", 404: "not_found", 405: "method_not_allowed"}
+CODES = {
+    401: "not_signed_in",
+    403: "not_allowed",
+    404: "not_found",
+    405: "method_not_allowed",
+    409: "conflict",
+    429: "too_many_requests",
+}
 
 
 def error_response(status: int, code: str, message: str) -> JSONResponse:
