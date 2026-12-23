@@ -11,7 +11,7 @@ from app.core.config import Settings, load_settings
 from app.core.db import connect, ensure_indexes
 from app.core.errors import add_error_handlers, error_response
 from app.core.rate_limit import RateLimiter
-from app.routers import auth, health, help, simulation, ws, zones
+from app.routers import auth, control, health, help, pilgrim, simulation, ws, zones
 from app.services.container import Container
 
 log = logging.getLogger(__name__)
@@ -52,7 +52,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             return error_response(403, "not_allowed", "This website may not use the API.")
         return await call_next(request)
 
-    for part in (health, auth, zones, help, simulation):
+    for part in (health, auth, zones, help, pilgrim, control, simulation):
         app.include_router(part.router, prefix="/api/v1")
     app.include_router(ws.router)
     return app

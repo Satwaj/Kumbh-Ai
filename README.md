@@ -4,8 +4,19 @@ A final-year project on crowd safety for the Nashik Kumbh. It will join crowd da
 sources, predict which area will become crowded, explain why, and suggest the safest action.
 A person always decides.
 
-**Status: Phase 0, setup.** The home page and the health check work. The features are being built one
-phase at a time. The large Kumbh crowd will be simulated and always labelled as simulated.
+**Status:** the backend is ready except for camera counting. The screens come next; for now the website
+only shows the system status. The large Kumbh crowd is simulated and always labelled as simulated.
+
+## What the backend can do
+
+| Area | Features |
+| --- | --- |
+| Crowd | Simulator with 5 scenarios, phone check-in by QR or GPS, volunteer counts, Crowd Fusion with confidence |
+| Risk | Score from 0 to 100 with reasons, forecast for 15, 30 and 60 minutes, live updates |
+| Pilgrims | SOS, complaints in English, Hindi, Marathi and Hinglish, nearby places, safest route, lost and found, QR band, Family Guard |
+| Control room | Alerts, team dispatch, AI Plan Finder, hotspots, staff needed, incident replay, optional email |
+
+Start the backend and open http://localhost:8000/docs to see and try every path.
 
 ## What you need
 Git, Python 3.12 or newer, Node.js 22.12 or newer, and Docker Desktop (for MongoDB).
@@ -35,6 +46,19 @@ cd ..\frontend
 npm ci
 cd ..
 ```
+
+Start the database, then load the zones, teams and demo accounts, and download the two face models:
+
+```powershell
+docker compose up -d
+cd backend
+.venv\Scripts\python -m scripts.seed
+.venv\Scripts\python -m scripts.fetch_models
+cd ..
+```
+
+The demo accounts are `admin@demo.local`, `medical@demo.local` and `police@demo.local`. Their passwords are
+your own `DEMO_ADMIN_PASSWORD` and `DEMO_FIELD_PASSWORD`.
 
 ## Run
 
@@ -76,3 +100,11 @@ npm run build
 | `backend/ml` | Training scripts and their measured results |
 | `frontend/src` | React app. Colours in `styles/tokens.css`, texts in `i18n/` |
 | `design/DESIGN.md` | Design rules |
+
+## Honest limits
+- The forecast is trained and tested on simulated days only. See `backend/ml/artifacts/forecast_metrics.json`.
+- The complaint AI has no measured accuracy yet. It needs at least 100 sentences written by the team in
+  `backend/ml/data/complaints_test.csv` (columns `text,type,urgency`), then `python -m ml.train_complaints`.
+- Zone capacities, risk weights and simulated crowds are our assumptions, in `backend/app/core/assumptions.py`.
+
+Map data © OpenStreetMap contributors, ODbL.

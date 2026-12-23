@@ -3,6 +3,13 @@
 **On trial:** black page, white text, one teal accent for buttons and links only. Normal font sizes and
 simple layouts. The team will send its own design later; until then screens stay plain and features come first.
 
+**Reference from the team (23 December 2026):** a site with a pale lavender page (about `#F2F1FF`), white
+rounded menu bar, indigo accent (about `#5548E0`), near-black text and a clean medium-weight geometric
+font. Use the mood, not the layout, drawings or logo. Its indigo replaces teal if the team confirms it.
+
+**Two separate areas:** a public phone app that needs no sign-in, and a police and control-room dashboard
+behind a sign-in. One codebase, one backend.
+
 Tried and rejected on 23 December 2026: beige page, violet accent and strip, very heavy headline font,
 moving-dots crowd drawing. Do not bring these back.
 

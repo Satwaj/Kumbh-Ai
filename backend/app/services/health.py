@@ -1,17 +1,21 @@
 from typing import Protocol
 
-from app.schemas.health import Health
+from app.schemas.health import Health, ServiceState
 
 
 class DatabaseCheck(Protocol):
     async def database_is_up(self) -> bool: ...
 
 
-async def check_health(database: DatabaseCheck) -> Health:
+def _state(works: bool) -> ServiceState:
+    return "ok" if works else "unavailable"
+
+
+async def check_health(database: DatabaseCheck, models: dict[str, bool]) -> Health:
     up = await database.database_is_up()
     return Health(
-        status="ok" if up else "degraded",
+        status="ok" if up and all(models.values()) else "degraded",
         api="ok",
-        database="ok" if up else "unavailable",
-        models={},
+        database=_state(up),
+        models={name: _state(ready) for name, ready in models.items()},
     )

@@ -11,8 +11,12 @@ OPEN = {
     "GET /zones", "GET /zones/{zone_id}",
     "POST /presence/join", "POST /presence/heartbeat", "POST /presence/leave",
     "POST /complaints", "GET /complaints/{code}", "POST /sos",
+    "GET /facilities/near", "POST /routes",
+    "POST /lost", "POST /found", "GET /lost/{code}/status", "POST /bands/scan",
+    "POST /groups", "POST /groups/join", "POST /groups/leave", "POST /groups/position",
+    "GET /groups/status",
 }  # fmt: skip
-SIGNED_IN = {"GET /auth/me"}
+SIGNED_IN = {"GET /auth/me", "GET /bands", "POST /bands", "DELETE /bands/{band_id}"}
 FIELD = {
     "POST /volunteer-reports", "GET /incidents", "PATCH /incidents/{incident_id}", "GET /teams",
 }  # fmt: skip

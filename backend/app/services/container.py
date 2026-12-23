@@ -1,7 +1,9 @@
+from functools import cache
 from pathlib import Path
 
 from pymongo.asynchronous.database import AsyncDatabase
 
+from app.ai.faces import FaceReader
 from app.ai.forecast import Forecaster
 from app.ai.nlp import ComplaintReader
 from app.core.config import Settings
@@ -9,15 +11,31 @@ from app.core.websocket import Hub
 from app.repositories.base import Repository
 from app.services.accounts import Accounts
 from app.services.alerts import Alerts
+from app.services.bands import Bands
 from app.services.complaints import Complaints
 from app.services.events import Events
+from app.services.family import Family
 from app.services.incidents import Incidents
+from app.services.insight import Insight
 from app.services.live import Live
+from app.services.lost import LostAndFound
 from app.services.notify import Mailer
+from app.services.places import Places
+from app.services.planner import Planner
 from app.services.presence import Presence
+from app.services.routes import Routes
 from app.sources.people import PhoneSource, ReportSource
 
-ARTIFACTS = Path(__file__).resolve().parents[2] / "ml" / "artifacts"
+BACKEND = Path(__file__).resolve().parents[2]
+ARTIFACTS = BACKEND / "ml" / "artifacts"
+
+
+@cache
+def trained_models() -> tuple[Forecaster | None, ComplaintReader]:
+    return (
+        Forecaster.load(ARTIFACTS / "forecast.joblib"),
+        ComplaintReader.load(ARTIFACTS / "complaints.joblib"),
+    )
 
 
 class Container:
@@ -27,6 +45,7 @@ class Container:
         def rows(name: str) -> Repository:
             return Repository(db, name)
 
+        forecaster, reader = trained_models()
         self.settings = settings
         self.hub = Hub()
         self.mailer = Mailer(settings)
@@ -52,11 +71,29 @@ class Container:
             self.alerts,
             self.events,
             self.hub,
-            Forecaster.load(ARTIFACTS / "forecast.joblib"),
+            forecaster,
         )
-        self.complaints = Complaints(
-            rows("complaints"),
-            self.incidents,
-            self.live,
-            ComplaintReader.load(ARTIFACTS / "complaints.joblib"),
+        self.complaints = Complaints(rows("complaints"), self.incidents, self.live, reader)
+        self.places = Places(self.facilities)
+        self.routes = Routes()
+        self.lost = LostAndFound(
+            rows("lost_cases"),
+            rows("photos"),
+            FaceReader(BACKEND / "model_files"),
+            self.events,
+            self.hub,
+            self.mailer,
         )
+        self.bands = Bands(rows("bands"), self.hub)
+        self.family = Family(rows("family_groups"), signing)
+        self.planner = Planner(rows("plans"), self.facilities, self.live, self.events)
+        self.insight = Insight(
+            self.complaints.rows, self.teams, self.states, self.events, self.live
+        )
+
+    def model_states(self) -> dict[str, bool]:
+        return {
+            "forecast": self.live.forecaster is not None,
+            "complaints": self.complaints.reader.is_ready,
+            "faces": self.lost.faces.is_ready,
+        }

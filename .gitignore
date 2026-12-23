@@ -26,3 +26,7 @@ demo/private/
 .idea/
 .DS_Store
 .claude/settings.local.json
+
+# Downloaded by scripts/fetch_models.py
+backend/model_files/sface.onnx
+backend/model_files/yunet.onnx

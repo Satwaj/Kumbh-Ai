@@ -89,3 +89,42 @@ class Scenario(Input):
 
 class Speed(Input):
     speed: Annotated[int, Field(ge=1, le=10)]
+
+
+FacilityType = Literal["hospital", "pharmacy", "toilet", "water", "food", "police", "parking"]
+
+
+class RouteAsk(Input):
+    start: Place
+    goal: Place
+    people: Annotated[int, Field(ge=1, le=50)] = 1
+
+
+class PlanChoice(Input):
+    option: Annotated[int, Field(ge=0, le=2)]
+
+
+class Match(Input):
+    match_id: Annotated[str, Field(min_length=1, max_length=40)]
+
+
+class NewBand(Input):
+    first_name: Annotated[str, Field(min_length=1, max_length=40)]
+    contact: Phone
+
+
+class ScanBand(Input):
+    token: Token
+    place: Place | None = None
+
+
+class NewGroup(Input):
+    name: Annotated[str, Field(min_length=1, max_length=40)]
+
+
+class JoinGroup(NewGroup):
+    code: Annotated[str, Field(min_length=6, max_length=6)]
+
+
+class MemberPlace(JoinZone):
+    """Where a family member is: a zone's QR code, or a GPS place."""

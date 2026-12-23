@@ -25,7 +25,10 @@ def test_health_reports_the_database(
     with TestClient(app) as client:
         response = client.get("/api/v1/health")
     assert response.status_code == 200
-    assert response.json() == {"status": status, "api": "ok", "database": database, "models": {}}
+    body = response.json()
+    assert (body["api"], body["database"]) == ("ok", database)
+    models_ready = set(body["models"].values()) == {"ok"}
+    assert body["status"] == (status if models_ready else "degraded")
 
 
 def test_real_check_survives_a_stopped_database(settings: Settings) -> None:
