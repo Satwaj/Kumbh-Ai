@@ -1,0 +1,28 @@
+# Secrets
+.env
+.env.*
+*.pem
+*.key
+secrets/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Node
+node_modules/
+dist/
+*.tsbuildinfo
+
+# People's photos and videos never go to Git
+uploads/
+demo/private/
+
+# Editors and machine settings
+.vscode/
+.idea/
+.DS_Store
+.claude/settings.local.json

@@ -1,0 +1,21 @@
+/* The only place for colours, fonts and shared sizes. See design/DESIGN.md. */
+@theme {
+  --color-paper: #ebdfcb;
+  --color-sand: #dfcdb0;
+  --color-raised: #f7f0e3;
+  --color-line: #c4b08f;
+  --color-ink: #17121c;
+  --color-soft: #4b4352;
+  --color-accent: #6a2c91;
+  --color-on-ink-soft: #b9b1c0;
+  --color-ink-line: #3a3341;
+
+  --font-display: "Anek Devanagari Variable", "Arial Narrow", sans-serif;
+  --font-sans: "Hanken Grotesk Variable", "Anek Devanagari Variable", system-ui, sans-serif;
+
+  --text-hero: clamp(3.5rem, 12.2vw, 12.5rem);
+  --text-title: clamp(2.5rem, 6vw, 6rem);
+  --text-lead: clamp(1.125rem, 1.5vw, 1.5rem);
+
+  --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+}
