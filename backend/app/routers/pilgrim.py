@@ -1,4 +1,5 @@
 import asyncio
+import base64
 from typing import Annotated
 
 from fastapi import (
@@ -14,6 +15,7 @@ from fastapi import (
 )  # fmt: skip
 
 from app.core.deps import Admin, Paging, Services, User, set_cookie
+from app.core.qr import our_address, qr_png
 from app.core.rate_limit import limit
 from app.schemas.inputs import (
     Email,
@@ -132,8 +134,11 @@ async def my_bands(services: Services, user: User):
 
 
 @router.post("/bands", status_code=201)
-async def new_band(body: NewBand, services: Services, user: User):
-    return await services.bands.create(user, body.first_name, body.contact)
+async def new_band(body: NewBand, request: Request, services: Services, user: User):
+    band = await services.bands.create(user, body.first_name, body.contact)
+    # In the part after "#", so the token is never sent to a server or written to its logs.
+    picture = qr_png(f"{our_address(request)}/band#{band['token']}")
+    return {**band, "qr": "data:image/png;base64," + base64.b64encode(picture).decode()}
 
 
 @router.delete("/bands/{band_id}", status_code=204)

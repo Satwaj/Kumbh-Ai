@@ -1,12 +1,33 @@
-import { en as t } from "../../i18n/en";
-import credits from "./credits.json";
+import { Link } from "react-router";
+import credits from "../../features/home/credits.json";
+import { useText } from "../../i18n/useText";
 
 export function Footer() {
+  const t = useText();
+  const links = [
+    ["/#crowd", t.nav.crowd],
+    ["/#nearby", t.nav.nearby],
+    ["/#dates", t.nav.dates],
+    ["/route", t.nav.route],
+    ["/report", t.nav.report],
+    ["/lost", t.nav.lost],
+    ["/family", t.nav.family],
+    ["/band", t.nav.band],
+  ] as const;
   return (
-    <footer className="rounded-t-[var(--radius-block)] bg-orange text-ink">
+    <footer className="rounded-t-[var(--radius-block)] bg-orange text-ink print:hidden">
       <div className="wrap py-[clamp(3rem,6vw,6rem)]">
         <p className="display text-[clamp(2.6rem,11.4vw,12.5rem)] text-paper">{t.name}</p>
-        <div className="mt-10 flex flex-wrap justify-between gap-8 font-medium">
+        <ul className="mt-8 flex flex-wrap gap-x-7">
+          {links.map(([to, name]) => (
+            <li key={to}>
+              <Link to={to} className="inline-flex min-h-12 items-center text-lead font-semibold underline-offset-4 hover:underline">
+                {name}
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-8 flex flex-wrap justify-between gap-8 font-medium">
           <div className="max-w-[44ch]">
             <p>{t.footer.about}</p>
             <p className="mt-2 text-lead font-semibold">{t.footer.emergency}</p>

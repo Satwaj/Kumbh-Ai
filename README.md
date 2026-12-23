@@ -4,8 +4,9 @@ A final-year project on crowd safety for the Nashik Kumbh. It will join crowd da
 sources, predict which area will become crowded, explain why, and suggest the safest action.
 A person always decides.
 
-**Status:** the backend is ready except for camera counting. The public home page is a first design draft,
-with live simulated crowd levels, nearby places and SOS. The other screens come next.
+**Status:** the backend is ready except for camera counting. The public app is ready in English, Hindi and
+Marathi: crowd levels, nearby places, safer route, reports, lost and found, Family Guard, QR safety band,
+phone check-in and SOS. The police dashboard comes next.
 
 ## What the backend can do
 

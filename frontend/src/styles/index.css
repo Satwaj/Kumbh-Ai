@@ -64,6 +64,12 @@
   }
 }
 
+/* Hindi and Marathi signs sit above and below the line, so headlines need more room. */
+:is(:lang(hi), :lang(mr)) .display {
+  letter-spacing: 0;
+  line-height: 1.22;
+}
+
 /* When the page opens the sun comes up and the arches rise in front of it, once. */
 @keyframes rise {
   from {

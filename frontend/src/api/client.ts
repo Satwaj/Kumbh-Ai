@@ -1,23 +1,36 @@
-/** Calls our own backend. Throws an Error whose message can be shown to the person. */
-export async function api<T>(path: string, options: { body?: unknown; signal?: AbortSignal } = {}): Promise<T> {
-  const { body, signal } = options;
+/** What went wrong, as a code the texts know, plus the server's own words when it has some. */
+export class ApiError extends Error {
+  constructor(
+    readonly status: number,
+    readonly code: "offline" | "server" | "busy" | "refused",
+    message = "",
+  ) {
+    super(message);
+  }
+}
+
+type Options = { method?: "GET" | "POST" | "PATCH" | "PUT" | "DELETE"; body?: unknown; signal?: AbortSignal };
+
+/** Calls our own backend. A plain body goes as JSON, a FormData as a file upload. */
+export async function api<T = void>(path: string, { method, body, signal }: Options = {}): Promise<T> {
+  const isForm = body instanceof FormData;
   let response: Response;
   try {
     response = await fetch(`/api/v1${path}`, {
+      method: method ?? (body === undefined ? "GET" : "POST"),
       signal,
-      ...(body !== undefined && {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(body),
-      }),
+      headers: body === undefined || isForm ? undefined : { "Content-Type": "application/json" },
+      body: body === undefined ? undefined : isForm ? body : JSON.stringify(body),
     });
-  } catch {
-    throw new Error("No connection. Check your internet and try again.");
+  } catch (error) {
+    if (signal?.aborted) throw error;
+    throw new ApiError(0, "offline");
   }
-  const data: unknown = await response.json().catch(() => null);
-  if (!response.ok) {
-    const message = (data as { error?: { message?: string } } | null)?.error?.message;
-    throw new Error(message ?? "The service is not answering. Please try again.");
-  }
-  return data as T;
+  const data: unknown = response.status === 204 ? undefined : await response.json().catch(() => null);
+  if (response.ok) return data as T;
+  if (response.status === 429) throw new ApiError(429, "busy");
+  const message = (data as { error?: { message?: string } } | null)?.error?.message;
+  throw response.status < 500 && message
+    ? new ApiError(response.status, "refused", message)
+    : new ApiError(response.status, "server");
 }

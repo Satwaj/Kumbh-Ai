@@ -20,12 +20,7 @@
       "PowerShell(git reset --hard *)"
     ],
     "ask": [
-      "Bash(git push *)",
-      "Bash(git commit *)",
-      "Bash(pip install *)",
-      "Bash(npm install *)",
-      "PowerShell(git push *)",
-      "PowerShell(git commit *)"
+      
     ]
   }
 }

@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
+import { useSos } from "../../components/layout/Layout";
 import { Photo } from "../../components/ui/Photo";
-import { en as t } from "../../i18n/en";
+import { useText } from "../../i18n/useText";
 
 /** Five niches, tallest in the middle, so the photos stand like a temple skyline. */
 const niches = [
@@ -21,7 +22,9 @@ const petals = Array.from({ length: 14 }, (_, i) => ({
   "--wait": `${-(i * 2.3)}s`,
 }));
 
-export function Hero({ onHelp }: { onHelp: () => void }) {
+export function Hero() {
+  const t = useText();
+  const onHelp = useSos();
   return (
     <section className="relative overflow-hidden pt-26 md:pt-28">
       {/* First in the section, so the petals fall behind the words and the photos. */}

@@ -1,5 +1,5 @@
-import type { Level } from "../../api/public";
-import { en as t } from "../../i18n/en";
+import type { Level } from "../../api/types";
+import { useText } from "../../i18n/useText";
 
 const look: Record<Level, { colour: string; bars: number }> = {
   low: { colour: "text-low", bars: 1 },
@@ -11,6 +11,7 @@ const look: Record<Level, { colour: string; bars: number }> = {
 
 /** The risk level as bars, colour and a word, so it never depends on colour alone. */
 export function LevelMark({ level }: { level: Level }) {
+  const t = useText();
   const { colour, bars } = look[level];
   return (
     <span className={`inline-flex items-center gap-2 font-semibold ${colour}`}>

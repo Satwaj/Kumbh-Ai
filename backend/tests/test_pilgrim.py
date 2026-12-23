@@ -1,6 +1,8 @@
+import base64
 import io
 from datetime import timedelta
 
+import cv2
 import numpy as np
 import pytest
 from PIL import Image
@@ -20,6 +22,12 @@ def picture(colour: tuple, kind: str = "JPEG", **extra) -> bytes:
     out = io.BytesIO()
     Image.new("RGB", (300, 300), colour).save(out, format=kind, **extra)
     return out.getvalue()
+
+
+def scanned(png: bytes) -> str:
+    """What a phone camera reads from a QR picture."""
+    pixels = cv2.imdecode(np.frombuffer(png, np.uint8), cv2.IMREAD_COLOR)
+    return cv2.QRCodeDetector().detectAndDecode(pixels)[0]
 
 
 class FakeFaces:
@@ -119,6 +127,9 @@ def test_large_photos_are_refused_and_hidden_data_is_removed() -> None:
 def test_a_finder_never_sees_the_family_number(api, admin, medic) -> None:
     made = medic.post(f"{V1}/bands", json={"first_name": "Aarav", "contact": "+91 98765 43210"})
     token = made.json()["token"]
+    assert scanned(base64.b64decode(made.json()["qr"].partition(",")[2])) == (
+        f"http://localhost:5173/band#{token}"
+    )
     scan = api.anyone.post(f"{V1}/bands/scan", json={"token": token, "place": CBS})
     assert scan.json()["first_name"] == "Aarav"
     assert "98765" not in scan.text
@@ -249,3 +260,10 @@ def test_large_crowds_are_shared_between_routes(api) -> None:
     used = [route(api, people=50).json() for _ in range(6)]
     assert len(used[0]["options"]) > 1
     assert len({r["use_option"] for r in used}) > 1
+
+
+def test_zone_qr_opens_a_page_that_can_join(api, admin) -> None:
+    link = scanned(admin.get(f"{V1}/zones/demo/qr").content)
+    page, _, token = link.partition("?token=")
+    assert page == "http://localhost:5173/join"
+    assert api.browser().post(f"{V1}/presence/join", json={"token": token}).status_code == 200

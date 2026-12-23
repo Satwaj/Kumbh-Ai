@@ -1,12 +1,10 @@
-import io
-
-import qrcode
 from fastapi import APIRouter, Depends, HTTPException, Request, Response
 
 from app.core.assumptions import DEMO_RADIUS
 from app.core.clock import now
 from app.core.deps import Admin, Paging, Services, Staff, set_cookie
 from app.core.geo import circle, point
+from app.core.qr import our_address, qr_png
 from app.core.rate_limit import limit
 from app.core.security import sign_zone
 from app.schemas.inputs import JoinZone, Place, VolunteerReport
@@ -79,16 +77,9 @@ async def sources(zone_id: str, services: Services, _: Admin):
 @router.get("/zones/{zone_id}/qr")
 async def zone_qr(zone_id: str, request: Request, services: Services, _: Admin):
     _zone(services, zone_id)
-    settings = services.settings
-    # Use the address the admin is on, but only if it is one of ours.
-    host = request.headers.get("host", "")
-    site = next((o for o in settings.origins if o.partition("://")[2] == host), settings.origins[0])
-    token = sign_zone(zone_id, settings.signing_secret.get_secret_value())
-    picture = io.BytesIO()
-    qrcode.make(f"{site}/join?token={token}", box_size=14).save(picture, format="PNG")
-    return Response(
-        picture.getvalue(), media_type="image/png", headers={"Cache-Control": "no-store"}
-    )
+    token = sign_zone(zone_id, services.settings.signing_secret.get_secret_value())
+    picture = qr_png(f"{our_address(request)}/join?token={token}")
+    return Response(picture, media_type="image/png", headers={"Cache-Control": "no-store"})
 
 
 @router.put("/zones/{zone_id}/place")

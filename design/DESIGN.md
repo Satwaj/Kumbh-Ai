@@ -1,6 +1,6 @@
 # Design
 
-**Draft shown to the team on 24 December 2026, waiting for their yes.** Only the public home page uses it so far.
+**Agreed with the team on 24 December 2026.** Every screen follows it.
 
 ## The idea
 A walk to the ghat at Kumbh time: saffron sun, temple niches, marigold petals and real photographs of
@@ -35,7 +35,7 @@ Once, when the page opens: the sun comes up and the arches rise. Petals fall beh
 moves by itself, and nothing moves with "reduce motion" on.
 
 ## Two areas
-- **Public app:** no sign-in, this look. English first; Hindi and Marathi after the design is agreed.
+- **Public app:** no sign-in, this look. English, Hindi and Marathi.
 - **Police and control room:** sign-in, English, the same colours but a calm dashboard with few pictures.
 
 ## Always true
