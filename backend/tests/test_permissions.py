@@ -19,6 +19,7 @@ OPEN = {
 SIGNED_IN = {"GET /auth/me", "GET /bands", "POST /bands", "DELETE /bands/{band_id}"}
 FIELD = {
     "POST /volunteer-reports", "GET /incidents", "PATCH /incidents/{incident_id}", "GET /teams",
+    "GET /live",
 }  # fmt: skip
 
 

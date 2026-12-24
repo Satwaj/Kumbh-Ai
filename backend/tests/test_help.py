@@ -2,6 +2,8 @@ import asyncio
 
 from fastapi import HTTPException
 
+from app.services.seed import load_sample_data
+
 V1 = "/api/v1"
 RAMKUND = {"lat": 20.007867, "lng": 73.791201}
 
@@ -114,3 +116,12 @@ def test_admin_can_correct_an_unclear_complaint(api, admin, medic) -> None:
     assert medic.patch(url, json={"type": "water"}).status_code == 403
     fixed = admin.patch(url, json={"type": "water", "urgency": "low"}).json()
     assert (fixed["type"], fixed["urgency"], fixed["needs_review"]) == ("water", "low", False)
+
+
+def test_seeding_again_does_not_free_a_busy_team(api, admin) -> None:
+    complain(api.anyone, "ek aadmi behosh ho gaya")
+    incident = admin.get(f"{V1}/incidents").json()["items"][0]["id"]
+    admin.post(f"{V1}/incidents/{incident}/assign", json={"team_id": "medical_1"})
+    api.run(load_sample_data, api.services)
+    teams = {t["id"]: t["status"] for t in admin.get(f"{V1}/teams").json()["items"]}
+    assert teams["medical_1"] == "busy"

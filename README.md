@@ -4,9 +4,13 @@ A final-year project on crowd safety for the Nashik Kumbh. It will join crowd da
 sources, predict which area will become crowded, explain why, and suggest the safest action.
 A person always decides.
 
-**Status:** the backend is ready except for camera counting. The public app is ready in English, Hindi and
-Marathi: crowd levels, nearby places, safer route, reports, lost and found, Family Guard, QR safety band,
-phone check-in and SOS. The police dashboard comes next.
+**Status:** everything is ready except camera counting, which comes last.
+
+| Area | Address | Who |
+| --- | --- | --- |
+| Public app, in English, Hindi and Marathi | http://localhost:5180 | Everyone, no sign-in |
+| Control room dashboard | http://localhost:5180/control | Admin account |
+| Field team phone screen | http://localhost:5180/field | Field team accounts |
 
 ## What the backend can do
 
@@ -81,7 +85,7 @@ cd frontend
 npm run dev
 ```
 
-Open http://localhost:5173. The crowd section should list eight places.
+Open http://localhost:5180. The crowd section should list eight places.
 
 ## Checks
 

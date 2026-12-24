@@ -10,7 +10,7 @@ const look: Record<Level, { colour: string; bars: number }> = {
 };
 
 /** The risk level as bars, colour and a word, so it never depends on colour alone. */
-export function LevelMark({ level }: { level: Level }) {
+export function LevelMark({ level, label }: { level: Level; label?: string }) {
   const t = useText();
   const { colour, bars } = look[level];
   return (
@@ -20,7 +20,7 @@ export function LevelMark({ level }: { level: Level }) {
           <rect key={i} x={i * 6} y={12 - i * 4} width="4" height={4 + i * 4} fill="currentColor" opacity={i < bars ? 1 : 0.22} />
         ))}
       </svg>
-      {t.levels[level].name}
+      {label ?? t.levels[level].name}
     </span>
   );
 }

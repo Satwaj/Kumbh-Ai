@@ -14,7 +14,7 @@ router = APIRouter(tags=["zones"])
 PUBLIC = [
     "zone_id", "name", "mode", "centre", "people", "confidence", "level", "safe_capacity", "at",
 ]  # fmt: skip
-PHONE_COOKIE = "phone"
+PHONE_COOKIE = "kumbh_phone"
 
 
 def _zone(services: Services, zone_id: str) -> dict:

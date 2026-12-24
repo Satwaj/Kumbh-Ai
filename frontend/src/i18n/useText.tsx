@@ -28,6 +28,18 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   return <LanguageContext value={{ language, setLanguage, t: texts[language] }}>{children}</LanguageContext>;
 }
 
+/** The staff area is in English only, whatever language the public app was left in. */
+export function EnglishOnly({ children }: { children: ReactNode }) {
+  useEffect(() => {
+    const before = document.documentElement.lang;
+    document.documentElement.lang = "en";
+    return () => {
+      document.documentElement.lang = before;
+    };
+  }, []);
+  return <LanguageContext value={{ language: "en", setLanguage: () => {}, t: en }}>{children}</LanguageContext>;
+}
+
 export function useLanguage(): Value {
   const value = use(LanguageContext);
   if (!value) throw new Error("useLanguage needs a LanguageProvider above it");

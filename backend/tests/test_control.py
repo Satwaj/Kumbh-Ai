@@ -33,6 +33,17 @@ def test_plan_finder_gives_the_same_answer_twice_and_changes_nothing(surge) -> N
     assert costs[0] < first["do_nothing"]["cost"]
 
 
+def test_still_helps_when_the_zone_is_already_far_too_full(surge) -> None:
+    late = surge.copy()
+    for _ in range(110):
+        late.step()
+    plans = find_plans(late, set())
+    nothing, best = plans["do_nothing"], plans["options"][0]
+    assert late.people["ramkund"] > 12_000 * 1.3
+    assert best["end_percent"]["ramkund"] < nothing["end_percent"]["ramkund"] - 10
+    assert "after one hour" in best["reason"] or "in the next hour" in best["reason"]
+
+
 def test_says_so_when_no_plan_is_better() -> None:
     quiet = Simulator(start=60)
     for _ in range(20):
@@ -64,11 +75,25 @@ def test_admin_accepts_a_plan_and_only_then_the_crowd_changes(api, admin) -> Non
     assert admin.post(url, json={"option": 0}).status_code == 409
 
 
+def test_the_clock_waits_for_the_officer(api, admin) -> None:
+    admin.post(f"{V1}/sim/scenario", json={"name": "ramkund_surge"})
+    admin.post(f"{V1}/sim/speed", json={"speed": 10})
+    api.tick(3)
+    plan = admin.post(f"{V1}/planner/run").json()
+    minute = api.services.live.simulator.minute
+    api.tick(5)
+    assert api.services.live.simulator.minute == minute
+    admin.post(f"{V1}/planner/{plan['id']}/reject")
+    api.tick()
+    assert api.services.live.simulator.minute > minute
+
+
 def test_an_old_plan_must_be_run_again(api, admin) -> None:
     admin.post(f"{V1}/sim/scenario", json={"name": "ramkund_surge"})
     admin.post(f"{V1}/sim/speed", json={"speed": 10})
     api.tick(3)
     plan = admin.post(f"{V1}/planner/run").json()
+    admin.post(f"{V1}/sim/start")  # someone lets the clock run on without deciding
     api.tick(4)
     reply = admin.post(f"{V1}/planner/{plan['id']}/accept", json={"option": 0})
     assert reply.status_code == 409

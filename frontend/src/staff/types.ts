@@ -1,0 +1,77 @@
+import type { Kind, Level, Place, Urgency } from "../api/types";
+
+export type ZoneState = {
+  zone_id: string;
+  name: string;
+  mode: "real" | "simulated";
+  centre: Place | null;
+  safe_capacity: number;
+  people: number | null;
+  confidence: "high" | "medium" | "low" | null;
+  sources_disagree: boolean;
+  sources: { source: string; value: number; freshness: number; simulated: boolean }[];
+  score: number | null;
+  level: Level;
+  reasons: Record<string, number>;
+  safety_rule: "full" | "over_120_percent" | null;
+  missing: string[];
+  forecast: Record<"15" | "30" | "60", number> | null;
+  forecast_note: "model_unavailable" | "not_enough_history" | null;
+  sim_minute: number | null;
+  at: string;
+};
+export type Simulation = { running: boolean; speed: number; scenario: string; scenarios: string[]; minute: number; clock: string };
+export type Live = { zones: ZoneState[]; simulation: Simulation; email_is_on: boolean };
+export type AlertRow = {
+  id: string;
+  type: string;
+  zone_id: string | null;
+  level: Level;
+  title: string;
+  status: "new" | "acknowledged" | "assigned" | "resolved";
+  incident_id: string | null;
+  simulated: boolean;
+  created_at: string;
+};
+export type Incident = {
+  id: string;
+  type: Kind;
+  urgency: Urgency;
+  zone_id: string | null;
+  status: "new" | "assigned" | "accepted" | "reached" | "resolved";
+  report_count: number;
+  team_id: string | null;
+  created_at: string;
+  text?: string;
+  confidence?: number;
+  needs_review?: boolean;
+  simulated?: boolean;
+  location: Place | null;
+  priority?: number;
+};
+export type Team = { id: string; name: string; type: string; status: "free" | "busy"; location: Place; incident_id: string | null };
+export type Suggestion = { id: string; name: string; type: string; metres: number | null };
+export type HistoryRow = { at: string; sim_minute: number | null; people: number | null; level: Level };
+export type Hotspot = { centre: Place; count: number; count_before: number; trend: "up" | "down" | "same"; main_type: Kind };
+export type Staffing = { zone_id: string; name: string; level: Level; people_in_30_minutes: number; teams_needed: number; teams_here: number; teams_missing: number };
+export type PlanResult = { cost: number; peak_percent: Record<string, number>; end_percent: Record<string, number>; minutes_over: number };
+export type Plan = {
+  id: string;
+  zone_id: string;
+  tested: number;
+  do_nothing: PlanResult;
+  options: (PlanResult & { steps: string[]; reason: string })[];
+  status: "waiting" | "accepted" | "rejected";
+  message: string | null;
+};
+export type LostCase = {
+  id: string;
+  kind: "missing" | "found";
+  status: "open" | "matched" | "closed";
+  details: { name?: string; age?: number; clothes?: string; place?: string; contact?: string | null; email?: string | null };
+  photo_id: string | null;
+  match_id: string | null;
+  created_at: string;
+  similarity?: number;
+};
+export type Page<T> = { items: T[]; total: number };

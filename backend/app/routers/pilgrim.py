@@ -36,7 +36,7 @@ from app.services.photos import MAX_BYTES
 
 router = APIRouter(tags=["pilgrim"])
 
-FAMILY_COOKIE = "family"
+FAMILY_COOKIE = "kumbh_family"
 Text = Annotated[str, Form(max_length=200)]
 
 

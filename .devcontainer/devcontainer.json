@@ -6,7 +6,7 @@
   "features": {
     "ghcr.io/devcontainers/features/node:1": { "version": "lts" }
   },
-  "forwardPorts": [5173, 8000],
+  "forwardPorts": [5180, 8000],
   "postCreateCommand": "cd backend && python -m venv .venv && .venv/bin/pip install -r requirements.txt && cd ../frontend && npm ci",
   "customizations": {
     "vscode": {

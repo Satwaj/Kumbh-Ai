@@ -101,7 +101,7 @@ def test_live_updates_need_a_signed_in_staff_member_on_our_site(api, admin) -> N
     import pytest
     from starlette.websockets import WebSocketDisconnect
 
-    site = {"origin": "http://localhost:5173"}
+    site = {"origin": "http://localhost:5180"}
     with admin.websocket_connect("/ws", headers=site) as screen:
         join(api, api.browser())
         message = screen.receive_json()
@@ -113,3 +113,10 @@ def test_live_updates_need_a_signed_in_staff_member_on_our_site(api, admin) -> N
             browser.websocket_connect("/ws", headers=headers) as screen,
         ):
             screen.receive_json()
+
+
+def test_staff_can_load_the_whole_picture_at_once(medic) -> None:
+    picture = medic.get(f"{V1}/live").json()
+    assert len(picture["zones"]) == 9
+    assert picture["simulation"]["clock"] == "05:00"
+    assert picture["email_is_on"] is False

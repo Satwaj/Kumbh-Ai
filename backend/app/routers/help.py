@@ -6,7 +6,7 @@ from app.schemas.inputs import AssignTeam, Complaint, IncidentChange, Sos
 
 router = APIRouter(tags=["help"])
 
-DEVICE_COOKIE = "device"
+DEVICE_COOKIE = "kumbh_device"
 
 
 @router.post("/complaints", status_code=201, dependencies=[Depends(limit("complaint", 10))])

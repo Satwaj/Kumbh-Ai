@@ -17,7 +17,7 @@ class Settings(BaseSettings):
     mongodb_db: str
     jwt_secret: SecretStr = Field(min_length=32)
     signing_secret: SecretStr = Field(min_length=32)
-    allowed_origins: str = "http://localhost:5173"
+    allowed_origins: str = "http://localhost:5180"
 
     demo_admin_password: SecretStr | None = None
     demo_field_password: SecretStr | None = None

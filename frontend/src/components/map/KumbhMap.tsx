@@ -6,6 +6,7 @@ import type { Level, Place, Zone } from "../../api/types";
 import { useText, zoneName } from "../../i18n/useText";
 import { ring } from "../../lib/geo";
 
+export type MapDot = { id: string; place: Place; label: string; kind: "incident" | "team" | "hotspot"; size?: number };
 export type MapLine = { points: Place[]; kind: "main" | "other" };
 
 const colour = (name: string) => getComputedStyle(document.documentElement).getPropertyValue(`--color-${name}`);
@@ -19,10 +20,10 @@ function FitTo({ points }: { points: Place[] }) {
   return null;
 }
 
-type Props = { label: string; zones: Zone[]; lines?: MapLine[]; ends?: Place[]; fit: Place[]; onZone?: (zoneId: string) => void; className?: string };
+type Props = { label: string; zones: Zone[]; lines?: MapLine[]; dots?: MapDot[]; ends?: Place[]; fit: Place[]; onZone?: (zoneId: string) => void; className?: string };
 
 /** Zones are drawn by us, so they stay visible even when the map pictures cannot load. */
-export function KumbhMap({ label, zones, lines = [], ends = [], fit, onZone, className = "" }: Props) {
+export function KumbhMap({ label, zones, lines = [], dots = [], ends = [], fit, onZone, className = "" }: Props) {
   const t = useText();
   return (
     <section aria-label={label} className={`isolate overflow-hidden bg-sand ${className}`}>
@@ -58,6 +59,20 @@ export function KumbhMap({ label, zones, lines = [], ends = [], fit, onZone, cla
                 : { color: colour("ink"), weight: 4, dashArray: "2 9", opacity: 0.85 }
             }
           />
+        ))}
+        {dots.map(({ id, place, label: text, kind, size }) => (
+          <CircleMarker
+            key={`${kind}-${id}`}
+            center={place}
+            radius={size ?? 7}
+            pathOptions={
+              kind === "hotspot"
+                ? { color: colour("ink"), weight: 2, dashArray: "4 5", fillColor: colour("marigold"), fillOpacity: 0.35 }
+                : { color: colour("card"), weight: 2, fillColor: colour(kind === "incident" ? "ink" : "deep"), fillOpacity: 1 }
+            }
+          >
+            <Tooltip>{text}</Tooltip>
+          </CircleMarker>
         ))}
         {ends.map((place, i) => (
           <CircleMarker

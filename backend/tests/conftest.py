@@ -14,7 +14,7 @@ from app.services.seed import add_demo_users, load_sample_data
 
 MONGO = os.environ.get("TEST_MONGODB_URL", "mongodb://127.0.0.1:27017")
 PASSWORD = "test-password-1"
-SITE = "http://localhost:5173"
+SITE = "http://localhost:5180"
 
 
 def make_settings(url: str, name: str) -> Settings:

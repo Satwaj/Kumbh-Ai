@@ -63,6 +63,8 @@ async def load_sample_data(services: "Container", clear: bool = False) -> None:
             for row in facilities
         ]
     )
+    if not clear and await services.teams.rows.count_documents({}):
+        return  # seeding again must not free a team that is out on a task
     centres = {zone["id"]: zone["centre"] for zone in zones}
     await services.teams.replace_all(
         [

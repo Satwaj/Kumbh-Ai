@@ -5,7 +5,8 @@ from fastapi import Depends, HTTPException, Query, Request, Response
 from app.repositories.base import Row
 from app.services.container import Container
 
-SESSION_COOKIE = "session"
+# Named after the app: browsers share cookies between all projects on localhost.
+SESSION_COOKIE = "kumbh_session"
 
 
 def get_container(request: Request) -> Container:

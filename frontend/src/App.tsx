@@ -11,7 +11,9 @@ import { LostPage } from "./pages/LostPage";
 import { ReportPage } from "./pages/ReportPage";
 
 // The map library is large, so only people who open a map download it.
+// The same goes for the staff area.
 const RoutePage = lazy(() => import("./pages/RoutePage").then((page) => ({ default: page.RoutePage })));
+const StaffApp = lazy(() => import("./staff/StaffApp").then((staff) => ({ default: staff.StaffApp })));
 
 function NotFound() {
   const t = useText();
@@ -29,6 +31,8 @@ export function App() {
     <BrowserRouter>
       <Suspense fallback={<div className="min-h-svh" />}>
         <Routes>
+          <Route path="control/*" element={<StaffApp area="control" />} />
+          <Route path="field" element={<StaffApp area="field" />} />
           <Route element={<Layout />}>
             <Route index element={<HomePage />} />
             <Route path="route" element={<RoutePage />} />

@@ -30,15 +30,20 @@ def try_plan(simulator: Simulator, actions: list[Row]) -> Row:
     for action in actions:
         copy.apply(action)
     peak = dict.fromkeys(FLOWS, 0.0)
+    end: dict[str, float] = {}
     minutes_over = 0
+    crush = 0.0  # how far above the limit, added up over every minute
     for _ in range(MINUTES):
         copy.step()
         for zone_id, people in copy.people.items():
-            share = people / ZONES[zone_id]["capacity"]
+            share = end[zone_id] = people / ZONES[zone_id]["capacity"]
             peak[zone_id] = max(peak[zone_id], share)
             minutes_over += share > 1
-    cost = max(peak.values()) + minutes_over / MINUTES + ACTION_COST * len(actions)
-    return {"cost": round(cost, 4), "peak": peak, "minutes_over": minutes_over}
+            crush += max(0.0, share - 1)
+    # Without `crush`, a zone that is already too full makes all plans look the same: the peak
+    # is behind us and every minute is over the limit, however quickly the crowd thins out.
+    cost = max(peak.values()) + (minutes_over + crush) / MINUTES + ACTION_COST * len(actions)
+    return {"cost": round(cost, 4), "peak": peak, "end": end, "minutes_over": minutes_over}
 
 
 def possible_actions(simulator: Simulator, zone_id: str) -> list[Row]:
@@ -108,8 +113,15 @@ def find_plans(simulator: Simulator, hospital_zones: set[str]) -> Row:
 
 
 def _shown(result: Row) -> Row:
-    peak = {zone: round(100 * share) for zone, share in result["peak"].items()}
-    return {"cost": result["cost"], "peak_percent": peak, "minutes_over": result["minutes_over"]}
+    def percent(shares: dict[str, float]) -> dict[str, int]:
+        return {zone: round(100 * share) for zone, share in shares.items()}
+
+    return {
+        "cost": result["cost"],
+        "peak_percent": percent(result["peak"]),
+        "end_percent": percent(result["end"]),
+        "minutes_over": result["minutes_over"],
+    }
 
 
 def describe(action: Row) -> str:
@@ -125,6 +137,12 @@ def describe(action: Row) -> str:
 
 def _reason(zone_id: str, nothing: Row, plan: Row) -> str:
     before, after = (round(100 * r["peak"][zone_id]) for r in (nothing, plan))
+    if before - after < 3:
+        before, after = (round(100 * r["end"][zone_id]) for r in (nothing, plan))
+        return (
+            f"{NAMES[zone_id]} would be at {after}% of its safe limit after one hour, "
+            f"instead of {before}%."
+        )
     return (
         f"{NAMES[zone_id]} would reach {after}% of its safe limit in the next hour, "
         f"instead of {before}%."
@@ -139,10 +157,14 @@ class Planner:
         self._facilities = facilities
         self._live = live
         self._events = events
+        self._resume = False
 
     async def run(self) -> Row:
         # Copied before the first wait, so the plan is about one exact moment.
         simulator = self._live.simulator.copy()
+        # The clock stops while the officer decides. At demo speed the plan would be old in seconds.
+        self._resume = self._live.running or self._resume
+        self._live.running = False
         hospitals = await self._facilities.find({"type": "hospital"})
         spots = [tuple(row["location"]["coordinates"]) for row in hospitals]
         zones = {zone for spot in spots if (zone := self._live.zone_at(spot, margin=1000))}
@@ -157,7 +179,10 @@ class Planner:
                 "created_at": now(),
             }
         )
-        return {**plan, "message": None if plan["options"] else "No plan is better than waiting."}
+        if not plan["options"]:
+            self._go_on()
+            return {**plan, "message": "No plan is better than waiting."}
+        return {**plan, "message": None}
 
     async def accept(self, plan_id: str, option: int, user: Row) -> Row:
         plan = await self.plans.get(plan_id)
@@ -169,6 +194,7 @@ class Planner:
         plan = await self._decide(plan_id, "accepted", user, option)
         for action in plan["options"][option]["actions"]:
             self._live.simulator.apply(action)
+        self._go_on()
         steps = plan["options"][option]["steps"]
         await self._events.add(
             "plan_accepted", plan["zone_id"], {"plan_id": plan_id, "steps": steps}
@@ -176,7 +202,13 @@ class Planner:
         return plan
 
     async def reject(self, plan_id: str, user: Row) -> Row:
-        return await self._decide(plan_id, "rejected", user, None)
+        plan = await self._decide(plan_id, "rejected", user, None)
+        self._go_on()
+        return plan
+
+    def _go_on(self) -> None:
+        self._live.running = self._live.running or self._resume
+        self._resume = False
 
     async def _decide(self, plan_id: str, status: str, user: Row, option: int | None) -> Row:
         changes = {

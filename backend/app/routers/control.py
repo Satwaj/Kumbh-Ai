@@ -5,11 +5,21 @@ from fastapi import APIRouter, Query
 from pydantic import AwareDatetime
 
 from app.core.clock import now
-from app.core.deps import Admin, Services
+from app.core.deps import Admin, Services, Staff
 from app.schemas.inputs import PlanChoice
 from app.services.container import ARTIFACTS
 
 router = APIRouter(tags=["control room"])
+
+
+@router.get("/live")
+async def live_picture(services: Services, _: Staff):
+    """Everything a staff screen needs to start, or to catch up after a lost connection."""
+    return {
+        "zones": list(services.live.current.values()),
+        "simulation": services.live.simulation(),
+        "email_is_on": services.mailer.is_on,
+    }
 
 
 @router.post("/planner/run", status_code=201)

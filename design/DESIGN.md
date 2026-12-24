@@ -36,7 +36,9 @@ moves by itself, and nothing moves with "reduce motion" on.
 
 ## Two areas
 - **Public app:** no sign-in, this look. English, Hindi and Marathi.
-- **Police and control room:** sign-in, English, the same colours but a calm dashboard with few pictures.
+- **Police and control room** (`frontend/src/staff`): sign-in, English, the same colours but calm. Dark menu at the
+  side, plain panels, small headings in Mukta, no arches or petals except around faces. Charts use one
+  colour: a solid line for what was counted, dashes for the forecast.
 
 ## Always true
 - Easy before beautiful: big buttons (44 px or more), direct words, WCAG AA contrast, keyboard use.
