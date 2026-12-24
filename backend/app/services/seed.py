@@ -1,3 +1,4 @@
+import asyncio
 import json
 from pathlib import Path
 from typing import TYPE_CHECKING
@@ -81,6 +82,10 @@ async def prepare(services: "Container") -> None:
     """First start on a new database: fills it, so nobody has to run a script on the host."""
     if not await services.zones.rows.count_documents({}):
         await load_sample_data(services)
+
+
+async def prepare_demo_users(services: "Container") -> None:
+    """The sign-ins always follow the passwords in the settings."""
     settings = services.settings
     admin, field = settings.demo_admin_password, settings.demo_field_password
     if settings.demo_mode and admin and field:
@@ -98,6 +103,6 @@ async def add_demo_users(users: Repository, admin_password: str, field_password:
     for email, name, role, team_id, password in people:
         user = {
             "email": email, "name": name, "role": role, "team_id": team_id,
-            "password_hash": hash_password(password),
+            "password_hash": await asyncio.to_thread(hash_password, password),
         }  # fmt: skip
         await users.rows.replace_one({"_id": email}, user, upsert=True)

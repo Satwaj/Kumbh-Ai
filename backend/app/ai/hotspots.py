@@ -1,7 +1,6 @@
 """Places where many complaints come from."""
 
 import numpy as np
-from sklearn.cluster import DBSCAN
 
 EARTH = 6_371_000
 
@@ -10,6 +9,9 @@ def clusters(points: list[tuple[float, float]], metres: float = 200, least: int 
     """`points` are (lng, lat). Returns the groups, biggest first."""
     if len(points) < least:
         return []
+    # Imported here because it is slow to load and the site can open without it.
+    from sklearn.cluster import DBSCAN
+
     lat_lng = np.array([(lat, lng) for lng, lat in points])
     # Haversine works on radians, so the distance must be an angle too.
     found = DBSCAN(eps=metres / EARTH, min_samples=least, metric="haversine").fit(

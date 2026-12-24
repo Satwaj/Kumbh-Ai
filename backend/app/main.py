@@ -14,10 +14,22 @@ from app.core.rate_limit import RateLimiter
 from app.core.website import SAFETY_HEADERS, add_website
 from app.routers import auth, control, health, help, pilgrim, simulation, ws, zones
 from app.services.container import BACKEND, Container
-from app.services.seed import prepare
+from app.services.seed import prepare, prepare_demo_users
 
 log = logging.getLogger(__name__)
 SAFE_METHODS = {"GET", "HEAD", "OPTIONS"}
+
+
+async def _warm_up(services: Container) -> None:
+    """The slow part of a start. The site is already open while this runs."""
+    try:
+        await prepare_demo_users(services)
+    except PyMongoError:
+        log.warning("The demo users could not be saved.")
+    try:
+        await asyncio.to_thread(services.load_models)
+    except Exception:
+        log.exception("The AI models could not be loaded. The site works without them.")
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -35,12 +47,19 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 await prepare(services)
         except PyMongoError:
             log.warning("The database is not available. The app starts and keeps trying.")
-        live = asyncio.create_task(services.live.run()) if settings.live_updates else None
+        running = []
+        if settings.live_updates:
+            running = [
+                asyncio.create_task(services.live.run()),
+                asyncio.create_task(_warm_up(services)),
+            ]
+        else:
+            services.load_models()
         yield
-        if live:
-            live.cancel()
+        for task in running:
+            task.cancel()
             with contextlib.suppress(asyncio.CancelledError):
-                await live
+                await task
         await app.state.mongo.close()
 
     # The try-it page is handy at home, but no visitor of the public website needs it.

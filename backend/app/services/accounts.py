@@ -1,3 +1,5 @@
+import asyncio
+
 from fastapi import HTTPException
 from pymongo.errors import DuplicateKeyError
 
@@ -13,12 +15,14 @@ class Accounts:
 
     async def register(self, name: str, email: str, password: str) -> Row:
         """Everyone who registers is a citizen. Other roles are given by the team, not chosen."""
+        # Passwords are slow to check on purpose. In a thread, nobody else has to wait for it.
+        password_hash = await asyncio.to_thread(hash_password, password)
         try:
             return await self.users.add(
                 {
                     "name": name.strip(),
                     "email": email.lower(),
-                    "password_hash": hash_password(password),
+                    "password_hash": password_hash,
                     "role": "citizen",
                     "team_id": None,
                     "created_at": now(),
@@ -29,7 +33,8 @@ class Accounts:
 
     async def sign_in(self, email: str, password: str) -> Row:
         user = await self.users.find_one({"email": email.lower()})
-        if not password_matches(password, user and user["password_hash"]):
+        stored = user and user["password_hash"]
+        if not await asyncio.to_thread(password_matches, password, stored):
             raise HTTPException(401, "Email or password is wrong.")
         return user
 

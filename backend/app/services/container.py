@@ -48,7 +48,7 @@ class Container:
         def rows(name: str) -> Repository:
             return Repository(db, name)
 
-        forecaster, reader, self.people_finder = trained_models()
+        self.people_finder: PeopleFinder | None = None
         self.settings = settings
         self.hub = Hub()
         self.mailer = Mailer(settings)
@@ -75,9 +75,8 @@ class Container:
             self.alerts,
             self.events,
             self.hub,
-            forecaster,
         )
-        self.complaints = Complaints(rows("complaints"), self.incidents, self.live, reader)
+        self.complaints = Complaints(rows("complaints"), self.incidents, self.live)
         self.places = Places(self.facilities)
         self.routes = Routes()
         self.lost = LostAndFound(
@@ -94,6 +93,11 @@ class Container:
         self.insight = Insight(
             self.complaints.rows, self.teams, self.states, self.events, self.live
         )
+
+    def load_models(self) -> None:
+        """Slow on a small server, so the site opens first. Until then the app says that the
+        models are not available, and a person checks every complaint."""
+        self.live.forecaster, self.complaints.reader, self.people_finder = trained_models()
 
     def model_states(self) -> dict[str, bool]:
         return {

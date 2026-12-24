@@ -1,3 +1,4 @@
+import asyncio
 import json
 import math
 from collections import Counter
@@ -43,7 +44,8 @@ class Insight:
         recent = [row for row in rows if row["at"] > at - WINDOW]
         before = [_spot(row) for row in rows if row["at"] <= at - WINDOW]
         found = []
-        for group in clusters([_spot(row) for row in recent]):
+        groups = await asyncio.to_thread(clusters, [_spot(row) for row in recent])
+        for group in groups:
             centre = (group["centre"]["lng"], group["centre"]["lat"])
             earlier = sum(metres(centre, spot) <= 200 for spot in before)
             types = Counter(recent[i]["type"] for i in group["members"])

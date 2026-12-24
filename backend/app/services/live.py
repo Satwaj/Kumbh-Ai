@@ -30,7 +30,6 @@ class Live:
     def __init__(
         self, zones: Repository, states: Repository, real_sources: list[CrowdSource],
         incidents: Incidents, alerts: Alerts, events: Events, hub: Hub,
-        forecaster: Forecaster | None,
     ) -> None:  # fmt: skip
         self._zone_rows = zones
         self._states = states
@@ -39,7 +38,7 @@ class Live:
         self._alerts = alerts
         self._events = events
         self._hub = hub
-        self.forecaster = forecaster
+        self.forecaster: Forecaster | None = None  # loaded after the start
         self.zones: dict[str, Row] = {}
         self.current: dict[str, Row] = {}
         self.running = False
@@ -105,7 +104,7 @@ class Live:
     async def refresh(self) -> None:
         """Score every zone again and send what changed."""
         joined = {zone_id: await self._join(zone) for zone_id, zone in self.zones.items()}
-        if self._forecasts[0] != self.simulator.minute:
+        if self.forecaster and self._forecasts[0] != self.simulator.minute:
             # The slowest part of an update, and the answer only changes when time moves on.
             self._forecasts = (self.simulator.minute, await self._forecast())
         forecasts = self._forecasts[1]

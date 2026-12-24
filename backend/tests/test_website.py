@@ -1,3 +1,5 @@
+import time
+from collections.abc import Callable
 from pathlib import Path
 
 import pytest
@@ -6,6 +8,7 @@ from fastapi.testclient import TestClient
 from pydantic import SecretStr
 from pymongo import MongoClient
 
+from app.ai.nlp import ComplaintReader
 from app.core.website import add_website
 from app.main import create_app
 from tests.conftest import MONGO, PASSWORD, make_settings
@@ -79,14 +82,45 @@ def test_visitors_behind_a_proxy_do_not_lock_each_other_out(
     assert codes[-1] == last
 
 
+def _wait_for(ready: Callable[[], object], seconds: float = 30) -> None:
+    end = time.monotonic() + seconds
+    while not ready():
+        assert time.monotonic() < end, "took too long"
+        time.sleep(0.2)
+
+
+def test_the_site_works_before_the_models_are_loaded(api) -> None:
+    services = api.services
+    services.live.forecaster, services.people_finder = None, None
+    services.complaints.reader = ComplaintReader(None)
+    api.run(services.live.reset)
+    assert api.zone("ramkund")["people"] and api.zone("ramkund")["forecast"] is None
+
+    def send(text: str) -> dict:
+        return api.anyone.post(f"{V1}/complaints", json={"text": text}).json()
+
+    assert send("someone is unconscious here")["urgency"] == "critical"
+    assert send("the tap is dry")["needs_review"] is True
+
+    # The forecast must appear when the model arrives, also while the clock stands still.
+    services.load_models()
+    api.tick()
+    assert api.zone("ramkund")["forecast"]
+
+
 def test_a_new_database_fills_itself(database: str) -> None:
     settings = make_settings(MONGO, f"{database}_new")
     settings.live_updates = True
     settings.demo_admin_password = settings.demo_field_password = SecretStr(PASSWORD)
     try:
         with TestClient(create_app(settings)) as client:
+            # The site is open at once. The demo users come next and the AI models last.
+            assert client.get("/").status_code < 500
+            _wait_for(lambda: client.get(f"{V1}/health").json()["status"] == "ok")
             body = {"email": "admin@demo.local", "password": PASSWORD}
             assert client.post(f"{V1}/auth/login", json=body).status_code == 200
+            live = client.app.state.container.live
+            _wait_for(lambda: live.current.get("ramkund", {}).get("forecast"))
     finally:
         with MongoClient(MONGO) as mongo:
             assert mongo[settings.mongodb_db].zones.count_documents({}) == 9

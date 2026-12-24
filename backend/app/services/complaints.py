@@ -16,13 +16,11 @@ SAME_TIME = timedelta(minutes=30)
 
 
 class Complaints:
-    def __init__(
-        self, rows: Repository, incidents: Incidents, live: Live, reader: ComplaintReader
-    ) -> None:
+    def __init__(self, rows: Repository, incidents: Incidents, live: Live) -> None:
         self.rows = rows
         self._incidents = incidents
         self._live = live
-        self.reader = reader
+        self.reader = ComplaintReader(None)  # knows emergency words; the model comes later
 
     async def report(self, text: str, spot: LngLat | None, zone_id: str | None) -> Row:
         if zone_id and zone_id not in self._live.zones:
