@@ -18,6 +18,7 @@ import { PhoneDemoPage } from "./pages/PhoneDemoPage";
 import { PlannerPage } from "./pages/PlannerPage";
 import { ReplayPage } from "./pages/ReplayPage";
 import { ResourcesPage } from "./pages/ResourcesPage";
+import { RoutesPage } from "./pages/RoutesPage";
 import { SafetyPage } from "./pages/SafetyPage";
 import { Card } from "./ui";
 import { useSocket, type Connection } from "./useSocket";
@@ -26,6 +27,7 @@ const pages = [
   ["", "Command centre", CommandPage],
   ["incidents", "Incidents and teams", IncidentsPage],
   ["planner", "Plan Finder", PlannerPage],
+  ["routes", "Safer routes", RoutesPage],
   ["lost", "Lost and found", LostCasesPage],
   ["resources", "Resources", ResourcesPage],
   ["safety", "Safety tools", SafetyPage],
