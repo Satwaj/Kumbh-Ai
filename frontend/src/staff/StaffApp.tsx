@@ -9,6 +9,7 @@ import { useAccount } from "../hooks/usePublicData";
 import { EnglishOnly } from "../i18n/useText";
 import { time } from "../lib/geo";
 import { AiPage } from "./pages/AiPage";
+import { CameraPage } from "./pages/CameraPage";
 import { CommandPage } from "./pages/CommandPage";
 import { FieldPage } from "./pages/FieldPage";
 import { IncidentsPage } from "./pages/IncidentsPage";
@@ -29,6 +30,7 @@ const pages = [
   ["resources", "Resources", ResourcesPage],
   ["safety", "Safety tools", SafetyPage],
   ["phones", "Phone demo", PhoneDemoPage],
+  ["camera", "Camera", CameraPage],
   ["replay", "Replay", ReplayPage],
   ["ai", "AI results", AiPage],
 ] as const;

@@ -4,7 +4,7 @@ A final-year project on crowd safety for the Nashik Kumbh. It will join crowd da
 sources, predict which area will become crowded, explain why, and suggest the safest action.
 A person always decides.
 
-**Status:** everything is ready except camera counting, which comes last.
+**Status:** every planned feature is built. What is left is the demo set-up: one-click start and a link for phones.
 
 | Area | Address | Who |
 | --- | --- | --- |
@@ -16,7 +16,7 @@ A person always decides.
 
 | Area | Features |
 | --- | --- |
-| Crowd | Simulator with 5 scenarios, phone check-in by QR or GPS, volunteer counts, Crowd Fusion with confidence |
+| Crowd | Simulator with 5 scenarios, phone check-in by QR or GPS, volunteer counts, camera people counting, Crowd Fusion with confidence |
 | Risk | Score from 0 to 100 with reasons, forecast for 15, 30 and 60 minutes, live updates |
 | Pilgrims | SOS, complaints in English, Hindi, Marathi and Hinglish, nearby places, safest route, lost and found, QR band, Family Guard |
 | Control room | Alerts, team dispatch, AI Plan Finder, hotspots, staff needed, incident replay, optional email |
@@ -111,5 +111,12 @@ npm run build
 - The complaint AI has no measured accuracy yet. It needs at least 100 sentences written by the team in
   `backend/ml/data/complaints_test.csv` (columns `text,type,urgency`), then `python -m ml.train_complaints`.
 - Zone capacities, risk weights and simulated crowds are our assumptions, in `backend/app/core/assumptions.py`.
+
+- The camera count is an estimate. The small model misses people who are hidden in a dense crowd.
+- Phones count only the people who joined, so they can raise the Demo Zone's number but never lower it.
+
+## Licences
+`backend/model_files/people.onnx` is YOLO26 from Ultralytics under AGPL-3.0, so this project's code has to stay
+open while it uses that file. See `backend/model_files/README.md`.
 
 Map data © OpenStreetMap contributors, ODbL.

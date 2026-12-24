@@ -128,3 +128,14 @@ class JoinGroup(NewGroup):
 
 class MemberPlace(JoinZone):
     """Where a family member is: a zone's QR code, or a GPS place."""
+
+
+Share = Annotated[float, Field(ge=0, le=1)]
+
+
+class CameraSetup(Input):
+    """Which zone the camera sees, and the corners of the area to count in (0 to 1)."""
+
+    zone_id: ZoneId | None = None
+    area: Annotated[list[tuple[Share, Share]], Field(max_length=12)] = []
+    area_m2: Annotated[float, Field(gt=0, le=100_000)] | None = None

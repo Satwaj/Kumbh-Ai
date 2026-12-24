@@ -51,3 +51,17 @@ def test_real_and_simulated_are_never_mixed() -> None:
     assert fuse(both, False, AT)["people"] == 5
     assert fuse(both, True, AT)["people"] == 900
     assert [s["source"] for s in fuse(both, True, AT)["sources"]] == ["simulator"]
+
+
+def test_phones_say_at_least_this_many() -> None:
+    camera = reading("camera", 20, 0.15)
+    assert fuse([camera, reading("phone", 6, 0.05)], False, AT)["people"] == 20
+    assert fuse([camera, reading("phone", 24, 0.05)], False, AT)["people"] == 24
+    assert fuse([reading("phone", 6, 0.05)], False, AT)["people"] == 6
+
+
+def test_no_phones_do_not_argue_with_the_camera() -> None:
+    result = fuse([reading("camera", 7, 0.15), reading("phone", 0, 0.05)], False, AT)
+    assert (result["people"], result["confidence"]) == (7, "medium")
+    assert result["sources_disagree"] is False
+    assert fuse([reading("phone", 0, 0.05)], False, AT)["people"] == 0

@@ -6,6 +6,7 @@ from pymongo.asynchronous.database import AsyncDatabase
 from app.ai.faces import FaceReader
 from app.ai.forecast import Forecaster
 from app.ai.nlp import ComplaintReader
+from app.ai.vision import PeopleFinder
 from app.core.config import Settings
 from app.core.websocket import Hub
 from app.repositories.base import Repository
@@ -24,6 +25,7 @@ from app.services.places import Places
 from app.services.planner import Planner
 from app.services.presence import Presence
 from app.services.routes import Routes
+from app.sources.camera import CameraSource
 from app.sources.people import PhoneSource, ReportSource
 
 BACKEND = Path(__file__).resolve().parents[2]
@@ -31,10 +33,11 @@ ARTIFACTS = BACKEND / "ml" / "artifacts"
 
 
 @cache
-def trained_models() -> tuple[Forecaster | None, ComplaintReader]:
+def trained_models() -> tuple[Forecaster | None, ComplaintReader, PeopleFinder | None]:
     return (
         Forecaster.load(ARTIFACTS / "forecast.joblib"),
         ComplaintReader.load(ARTIFACTS / "complaints.joblib"),
+        PeopleFinder.load(BACKEND / "model_files" / "people.onnx"),
     )
 
 
@@ -45,7 +48,7 @@ class Container:
         def rows(name: str) -> Repository:
             return Repository(db, name)
 
-        forecaster, reader = trained_models()
+        forecaster, reader, self.people_finder = trained_models()
         self.settings = settings
         self.hub = Hub()
         self.mailer = Mailer(settings)
@@ -63,10 +66,11 @@ class Container:
         self.incidents = Incidents(
             rows("incidents"), self.teams, self.alerts, self.events, self.hub
         )
+        self.camera = CameraSource()
         self.live = Live(
             self.zones,
             self.states,
-            [PhoneSource(self.presence.sessions), ReportSource(self.readings)],
+            [PhoneSource(self.presence.sessions), ReportSource(self.readings), self.camera],
             self.incidents,
             self.alerts,
             self.events,
@@ -96,4 +100,5 @@ class Container:
             "forecast": self.live.forecaster is not None,
             "complaints": self.complaints.reader.is_ready,
             "faces": self.lost.faces.is_ready,
+            "camera": self.people_finder is not None,
         }

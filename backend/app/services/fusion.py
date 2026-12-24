@@ -11,16 +11,28 @@ def freshness(reading: SourceReading, at: datetime) -> float:
     return max(0.0, 1 - age / MAX_AGE.get(reading.source, DEFAULT_MAX_AGE))
 
 
+def _average(used: list[tuple[SourceReading, float]]) -> float:
+    """Fresher and more exact sources count more."""
+    weights = [fresh / r.relative_error**2 for r, fresh in used]
+    return sum(w * r.value for w, (r, _) in zip(weights, used, strict=True)) / sum(weights)
+
+
 def fuse(readings: list[SourceReading], simulated_zone: bool, at: datetime) -> dict | None:
     """None means "No data". Readings of the wrong kind (real or simulated) are left out."""
     used = [(r, freshness(r, at)) for r in readings if r.is_simulated == simulated_zone]
     used = [(r, fresh) for r, fresh in used if fresh > 0]
+    # When nobody has joined by phone, the phones know nothing. That is not "zero people", so it
+    # must not argue with a camera. Alone, it still means that the check-in is open and empty.
+    used = [(r, fresh) for r, fresh in used if r.value or r.source != "phone"] or used
     if not used:
         return None
 
-    weights = [fresh / r.relative_error**2 for r, fresh in used]
     values = [r.value for r, _ in used]
-    people = sum(w * v for w, v in zip(weights, values, strict=True)) / sum(weights)
+    # Phones count only the people who joined, so they say "at least this many". They may raise
+    # the number, but must never pull down what a camera or a volunteer sees.
+    joined = [r.value for r, _ in used if r.source == "phone"]
+    others = [(r, fresh) for r, fresh in used if r.source != "phone"]
+    people = max([_average(others or used), *joined])
 
     gap = max(values) - min(values)
     share = gap / max(values) if max(values) else 0.0
