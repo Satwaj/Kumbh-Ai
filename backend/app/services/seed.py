@@ -77,6 +77,18 @@ async def load_sample_data(services: "Container", clear: bool = False) -> None:
     )  # fmt: skip
 
 
+async def prepare(services: "Container") -> None:
+    """First start on a new database: fills it, so nobody has to run a script on the host."""
+    if not await services.zones.rows.count_documents({}):
+        await load_sample_data(services)
+    settings = services.settings
+    admin, field = settings.demo_admin_password, settings.demo_field_password
+    if settings.demo_mode and admin and field:
+        await add_demo_users(
+            services.accounts.users, admin.get_secret_value(), field.get_secret_value()
+        )
+
+
 async def add_demo_users(users: Repository, admin_password: str, field_password: str) -> None:
     people = [
         ("admin@demo.local", "Control room", "admin", None, admin_password),

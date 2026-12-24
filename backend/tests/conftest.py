@@ -43,7 +43,7 @@ def database() -> Iterator[str]:
     try:
         client.admin.command("ping")
     except PyMongoError:
-        pytest.skip("MongoDB is not running. Start it with: docker compose up -d")
+        pytest.skip('MongoDB is not running. See "What you need" in README.md')
     name = f"kumbh_test_{secrets.token_hex(4)}"
     yield name
     client.drop_database(name)

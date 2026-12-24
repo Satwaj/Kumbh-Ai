@@ -11,8 +11,10 @@ from app.core.config import Settings, load_settings
 from app.core.db import connect, ensure_indexes
 from app.core.errors import add_error_handlers, error_response
 from app.core.rate_limit import RateLimiter
+from app.core.website import SAFETY_HEADERS, add_website
 from app.routers import auth, control, health, help, pilgrim, simulation, ws, zones
-from app.services.container import Container
+from app.services.container import BACKEND, Container
+from app.services.seed import prepare
 
 log = logging.getLogger(__name__)
 SAFE_METHODS = {"GET", "HEAD", "OPTIONS"}
@@ -29,6 +31,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         services = app.state.container = Container(db, settings)
         try:
             await ensure_indexes(db)
+            if settings.live_updates:
+                await prepare(services)
         except PyMongoError:
             log.warning("The database is not available. The app starts and keeps trying.")
         live = asyncio.create_task(services.live.run()) if settings.live_updates else None
@@ -39,7 +43,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 await live
         await app.state.mongo.close()
 
-    app = FastAPI(title="Kumbh Suraksha AI", lifespan=lifespan)
+    # The try-it page is handy at home, but no visitor of the public website needs it.
+    hidden = {"docs_url": None, "redoc_url": None, "openapi_url": None}
+    live_site = settings.app_env == "production"
+    app = FastAPI(title="Kumbh Suraksha AI", lifespan=lifespan, **(hidden if live_site else {}))
     app.state.settings = settings
     app.state.limiter = RateLimiter()
     add_error_handlers(app)
@@ -50,9 +57,12 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         origin = request.headers.get("origin")
         if request.method not in SAFE_METHODS and origin and origin not in settings.origins:
             return error_response(403, "not_allowed", "This website may not use the API.")
-        return await call_next(request)
+        response = await call_next(request)
+        response.headers.update(SAFETY_HEADERS)
+        return response
 
     for part in (health, auth, zones, help, pilgrim, control, simulation):
         app.include_router(part.router, prefix="/api/v1")
     app.include_router(ws.router)
+    add_website(app, BACKEND.parent / "frontend" / "dist")
     return app

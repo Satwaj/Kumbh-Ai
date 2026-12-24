@@ -24,7 +24,15 @@ A person always decides.
 Start the backend and open http://localhost:8000/docs to see and try every path.
 
 ## What you need
-Git, Python 3.12 or newer, Node.js 22.12 or newer, and Docker Desktop (for MongoDB).
+Git, Python 3.12 or newer, Node.js 22.12 or newer, and MongoDB Community Server. On Windows:
+
+```powershell
+winget install --id MongoDB.Server -e
+```
+
+MongoDB then starts by itself with the computer, on `mongodb://localhost:27017`. If you would rather use
+Docker, leave it out and run `docker compose up -d` before every start. Use one or the other, because both
+want the same port.
 
 ## First-time setup (Windows PowerShell)
 
@@ -52,10 +60,9 @@ npm ci
 cd ..
 ```
 
-Start the database, then load the zones, teams and demo accounts, and download the two face models:
+Load the zones, teams and demo accounts, and download the two face models:
 
 ```powershell
-docker compose up -d
 cd backend
 .venv\Scripts\python -m scripts.seed
 .venv\Scripts\python -m scripts.fetch_models
@@ -66,10 +73,6 @@ The demo accounts are `admin@demo.local`, `medical@demo.local` and `police@demo.
 your own `DEMO_ADMIN_PASSWORD` and `DEMO_FIELD_PASSWORD`.
 
 ## Run
-
-```powershell
-docker compose up -d
-```
 
 Terminal 1:
 
@@ -86,6 +89,22 @@ npm run dev
 ```
 
 Open http://localhost:5180. The crowd section should list eight places.
+
+## Put it on the internet, free
+
+The website and the API run together as one service on Render, with the database on MongoDB Atlas. Vercel does
+not fit: its free functions stop after 5 minutes, and our live crowd never stops.
+
+1. **Atlas** (cloud.mongodb.com): make a free cluster in Singapore, and a database user only for this project.
+   Under Network Access allow `0.0.0.0/0`, because Render's free addresses change. The password is then the only
+   lock, so let Atlas make a long one.
+2. **Render** (render.com): sign in with GitHub, then New > Blueprint > this repo. It reads `render.yaml` and asks
+   for three values: `MONGODB_URL` (the Atlas address), `DEMO_ADMIN_PASSWORD` and `DEMO_FIELD_PASSWORD`.
+3. Wait for the first build and open the address that Render shows. The database fills itself.
+
+Good to know: the free service sleeps after 15 minutes without visitors and needs about a minute to wake up, so
+open it a few minutes before a demo. While it sleeps the simulator starts again from the morning.
+To publish newer code, press Manual Deploy on Render.
 
 ## Checks
 

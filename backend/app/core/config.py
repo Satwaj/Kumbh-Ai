@@ -18,6 +18,10 @@ class Settings(BaseSettings):
     jwt_secret: SecretStr = Field(min_length=32)
     signing_secret: SecretStr = Field(min_length=32)
     allowed_origins: str = "http://localhost:5180"
+    # Render tells every service its own public address under this name.
+    render_external_url: str | None = None
+    # True only on a host whose own Cloudflare proxy passes on the visitor's address.
+    behind_proxy: bool = False
 
     demo_admin_password: SecretStr | None = None
     demo_field_password: SecretStr | None = None
@@ -34,7 +38,8 @@ class Settings(BaseSettings):
 
     @property
     def origins(self) -> list[str]:
-        return [origin.strip().rstrip("/") for origin in self.allowed_origins.split(",")]
+        known = [*self.allowed_origins.split(","), self.render_external_url or ""]
+        return [origin.strip().rstrip("/") for origin in known if origin.strip()]
 
 
 def load_settings() -> Settings:

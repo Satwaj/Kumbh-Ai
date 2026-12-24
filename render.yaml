@@ -1,0 +1,30 @@
+# Render reads this file: New > Blueprint > choose this repo.
+# Values marked "sync: false" are asked for on Render's own page and are never kept in Git.
+services:
+  - type: web
+    name: kumbh-suraksha
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /api/v1/health
+    # Publish by hand, so a push during a demo never restarts the site.
+    autoDeployTrigger: "off"
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: DEMO_MODE
+        value: "true"
+      - key: BEHIND_PROXY
+        value: "true"
+      - key: MONGODB_DB
+        value: kumbh_suraksha
+      - key: MONGODB_URL
+        sync: false
+      - key: DEMO_ADMIN_PASSWORD
+        sync: false
+      - key: DEMO_FIELD_PASSWORD
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: SIGNING_SECRET
+        generateValue: true

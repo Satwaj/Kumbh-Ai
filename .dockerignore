@@ -1,0 +1,18 @@
+# Only what the server needs goes into the image. Secrets and personal files never do.
+*
+!backend/app
+!backend/data
+!backend/ml
+!backend/model_files/people.onnx
+!backend/scripts
+!backend/requirements.txt
+!frontend/public
+!frontend/src
+!frontend/index.html
+!frontend/package.json
+!frontend/package-lock.json
+!frontend/tsconfig.json
+!frontend/vite.config.ts
+**/.env
+**/.env.*
+**/__pycache__

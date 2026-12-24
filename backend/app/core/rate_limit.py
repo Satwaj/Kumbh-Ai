@@ -25,9 +25,10 @@ class RateLimiter:
 
 def caller_address(request: Request) -> str:
     host = request.client.host if request.client else "unknown"
-    # Behind our own Cloudflare tunnel every request comes from this computer, so the
-    # tunnel's header names the real caller. From anywhere else the header could be faked.
-    if host in {"127.0.0.1", "::1"}:
+    # Behind a proxy every request seems to come from the proxy, and one busy visitor would lock
+    # out all others. Cloudflare's header names the real caller. It is believed only from our own
+    # tunnel or on a host that we know sits behind Cloudflare, because others could fake it.
+    if host in {"127.0.0.1", "::1"} or request.app.state.settings.behind_proxy:
         return request.headers.get("cf-connecting-ip", host)
     return host
 

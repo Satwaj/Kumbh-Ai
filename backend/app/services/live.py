@@ -46,9 +46,12 @@ class Live:
         self.speed = 1
         self.scenario = "normal_day"
         self._ticks = 0
+        self._unsaved = False
+        self._forecasts: tuple[int, dict[str, Row]] = (-1, {})
         self._new_day()
 
     def _new_day(self) -> None:
+        self._forecasts = (-1, {})
         self.simulator = Simulator()
         self._simulated_sources = [
             SimulatorSource(self.simulator), TelecomSimSource(self.simulator)
@@ -102,7 +105,10 @@ class Live:
     async def refresh(self) -> None:
         """Score every zone again and send what changed."""
         joined = {zone_id: await self._join(zone) for zone_id, zone in self.zones.items()}
-        forecasts = await self._forecast()
+        if self._forecasts[0] != self.simulator.minute:
+            # The slowest part of an update, and the answer only changes when time moves on.
+            self._forecasts = (self.simulator.minute, await self._forecast())
+        forecasts = self._forecasts[1]
         urgencies = await self._incidents.open_by_zone()
         teams = self._incidents.teams.rows
         free_teams = await teams.count_documents({"status": "free"})
@@ -120,9 +126,12 @@ class Live:
         changed = [s for z, s in fresh.items() if _differs(self.current.get(z), s)]
         self.current = fresh
         if changed:
+            self._unsaved = True
             await self._hub.send("zone.updated", changed)
         self._ticks += 1
-        if self._ticks % SAVE_EVERY == 1 and fresh:
+        # While nothing changes nothing is written: a free online database is small.
+        if self._ticks % SAVE_EVERY == 1 and self._unsaved:
+            self._unsaved = False
             await self._states.rows.insert_many([dict(state) for state in fresh.values()])
 
     def _state(self, zone: Row, joined: Row | None, forecast: Row | None, at: object) -> Row:
