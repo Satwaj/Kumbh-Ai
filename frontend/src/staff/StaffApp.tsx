@@ -65,7 +65,7 @@ function ControlRoom({ account }: { account: Account }) {
     <div className="min-h-svh xl:grid xl:grid-cols-[15rem_1fr]">
       <header className="bg-kumkum p-4 text-paper xl:sticky xl:top-0 xl:flex xl:h-svh xl:flex-col">
         <p className="px-3 font-display text-2xl tracking-tight xl:mb-6 xl:mt-2">Kumbh Suraksha</p>
-        <nav aria-label="Control room" className="flex gap-1 overflow-x-auto max-xl:mt-3 xl:flex-col">
+        <nav aria-label="Control room" className="flex flex-wrap gap-1 max-xl:mt-3 xl:flex-col xl:flex-nowrap">
           {pages.map(([path, name]) => (
             <NavLink
               key={path}
