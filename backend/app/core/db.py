@@ -1,16 +1,47 @@
 from pymongo import ASCENDING, DESCENDING, GEOSPHERE, AsyncMongoClient, IndexModel
 from pymongo.asynchronous.database import AsyncDatabase
+from pymongo.errors import (
+    ConfigurationError,
+    InvalidURI,
+    OperationFailure,
+    PyMongoError,
+    ServerSelectionTimeoutError,
+)
 
 from app.core.config import Settings
 
 DAY = 24 * 60 * 60
+# A short wait: a stopped database must show as "unavailable", not hang the page.
+PAGE_WAIT = 2000
+# A script has nobody waiting, and the first contact with an online database is slow.
+SCRIPT_WAIT = 20_000
+WRONG_LOGIN = {18, 8000}  # MongoDB's own code, and the one Atlas uses
 
 
-def connect(settings: Settings) -> AsyncMongoClient:
-    # A short timeout: a stopped database must show as "unavailable", not hang the page.
+def connect(settings: Settings, wait: int = PAGE_WAIT) -> AsyncMongoClient:
     return AsyncMongoClient(
-        settings.mongodb_url.get_secret_value(), serverSelectionTimeoutMS=2000, tz_aware=True
+        settings.mongodb_url.get_secret_value(), serverSelectionTimeoutMS=wait, tz_aware=True
     )
+
+
+def why_not(error: PyMongoError) -> str:
+    """What to repair, in plain words. MongoDB's own text can hold a piece of the password."""
+    if isinstance(error, InvalidURI | ConfigurationError):
+        return (
+            "MONGODB_URL is not a correct address. Copy it again from Atlas. If the password "
+            "has signs like @ : / #, choose one with only letters and numbers."
+        )
+    if isinstance(error, OperationFailure) and error.code in WRONG_LOGIN:
+        return (
+            "The database refused the user name or password in MONGODB_URL. Is <db_password> "
+            "replaced by the password of the database user, without < and >?"
+        )
+    if isinstance(error, ServerSelectionTimeoutError):
+        return (
+            "The database does not answer. For Atlas, check that Network Access allows this "
+            "computer and that the cluster is not paused."
+        )
+    return f"The database reported a problem ({type(error).__name__})."
 
 
 def _expire(field: str, seconds: int = 0) -> IndexModel:

@@ -41,6 +41,9 @@ RISK_WEIGHTS = {
 FULL_GROWTH = 0.30  # Growing by 30% of capacity in 15 minutes gives all the growth points.
 URGENCY_WEIGHT = {"low": 0.1, "medium": 0.25, "high": 0.5, "critical": 1.0}
 
+# Seconds an alert may wait for a person before it is escalated.
+ESCALATE_AFTER = {"critical": 60, "high": 180}
+
 PHONE_SILENCE_SECONDS = 15
 MAX_GPS_ERROR_METRES = 50
 PEOPLE_PER_TEAM = 1500

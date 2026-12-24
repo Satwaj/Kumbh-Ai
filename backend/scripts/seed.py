@@ -2,15 +2,17 @@
 
 import asyncio
 
+from pymongo.errors import PyMongoError
+
 from app.core.config import load_settings
-from app.core.db import connect, ensure_indexes
+from app.core.db import SCRIPT_WAIT, connect, ensure_indexes, why_not
 from app.services.container import Container
 from app.services.seed import add_demo_users, load_sample_data
 
 
 async def main() -> None:
     settings = load_settings()
-    client = connect(settings)
+    client = connect(settings, SCRIPT_WAIT)
     db = client[settings.mongodb_db]
     await ensure_indexes(db)
     services = Container(db, settings)
@@ -28,4 +30,7 @@ async def main() -> None:
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    try:
+        asyncio.run(main())
+    except PyMongoError as error:
+        raise SystemExit(f"NOT LOADED. {why_not(error)}") from None

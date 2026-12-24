@@ -5,6 +5,13 @@ export const ring = (polygon: GeoPolygon): Place[] => (polygon.coordinates[0] ??
 
 export const distance = (metres: number) => (metres < 1000 ? `${metres} m` : `${(metres / 1000).toFixed(1)} km`);
 
+/** Metres in a straight line. Exact enough inside one district. */
+export function apart(a: Place, b: Place): number {
+  const metresPerDegree = 111_195;
+  const east = (b.lng - a.lng) * Math.cos((((a.lat + b.lat) / 2) * Math.PI) / 180);
+  return Math.round(Math.hypot(b.lat - a.lat, east) * metresPerDegree);
+}
+
 export type Position = Place & { accuracy: number };
 
 /** The phone's place, or null when it is refused or slow. Nothing may wait for GPS for long. */

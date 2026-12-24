@@ -1,6 +1,6 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { createContext, use, type ReactNode } from "react";
-import { NavLink, Navigate, Route, Routes } from "react-router";
+import { Link, NavLink, Navigate, Route, Routes } from "react-router";
 import { api, ApiError } from "../api/client";
 import type { Account } from "../api/types";
 import { Button, ErrorNote } from "../components/ui/Form";
@@ -9,6 +9,7 @@ import { useAccount } from "../hooks/usePublicData";
 import { EnglishOnly } from "../i18n/useText";
 import { time } from "../lib/geo";
 import { AiPage } from "./pages/AiPage";
+import { AnnouncePage } from "./pages/AnnouncePage";
 import { CameraPage } from "./pages/CameraPage";
 import { CommandPage } from "./pages/CommandPage";
 import { FieldPage } from "./pages/FieldPage";
@@ -20,20 +21,25 @@ import { ReplayPage } from "./pages/ReplayPage";
 import { ResourcesPage } from "./pages/ResourcesPage";
 import { RoutesPage } from "./pages/RoutesPage";
 import { SafetyPage } from "./pages/SafetyPage";
+import { ShiftReportPage } from "./pages/ShiftReportPage";
+import type { AlertRow, Page } from "./types";
 import { Card } from "./ui";
 import { useSocket, type Connection } from "./useSocket";
+import { useStaff } from "./useStaffData";
 
 const pages = [
   ["", "Command centre", CommandPage],
   ["incidents", "Incidents and teams", IncidentsPage],
   ["planner", "Plan Finder", PlannerPage],
   ["routes", "Safer routes", RoutesPage],
+  ["announce", "Announcements", AnnouncePage],
   ["lost", "Lost and found", LostCasesPage],
   ["resources", "Resources", ResourcesPage],
   ["safety", "Safety tools", SafetyPage],
   ["phones", "Phone demo", PhoneDemoPage],
   ["camera", "Camera", CameraPage],
   ["replay", "Replay", ReplayPage],
+  ["report", "Shift report", ShiftReportPage],
   ["ai", "AI results", AiPage],
 ] as const;
 
@@ -44,8 +50,23 @@ export function Paused() {
   const { connected, lastAt } = useConnection();
   if (connected) return null;
   return (
-    <p role="alert" className="mb-4 rounded-2xl bg-marigold px-5 py-3 font-semibold text-ink">
+    <p role="alert" className="mb-4 rounded-2xl bg-marigold px-5 py-3 font-semibold text-ink print:hidden">
       Live updates paused. {lastAt ? `Last update at ${time(lastAt)}.` : "Connecting."} Trying again.
+    </p>
+  );
+}
+
+/** On every control-room page, so a forgotten alert is seen wherever the officer is working. */
+function Unanswered() {
+  const alerts = useStaff<Page<AlertRow>>(["alerts"], "/alerts").data?.items;
+  const waiting = alerts?.filter((alert) => alert.status === "new" && alert.escalated_at) ?? [];
+  if (!waiting.length) return null;
+  return (
+    <p role="alert" className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-kumkum px-5 py-3 text-lg font-semibold text-paper print:hidden">
+      {waiting.length === 1 ? `Nobody has answered: ${waiting[0]!.title}` : `${waiting.length} alerts are still waiting for an answer`}
+      <Link to="/control" className="inline-flex min-h-11 items-center underline underline-offset-4 focus-visible:outline-marigold">
+        Go to the alerts
+      </Link>
     </p>
   );
 }
@@ -66,8 +87,8 @@ function Live({ children }: { children: ReactNode }) {
 function ControlRoom({ account }: { account: Account }) {
   const signOut = useSignOut();
   return (
-    <div className="min-h-svh xl:grid xl:grid-cols-[15rem_1fr]">
-      <header className="bg-kumkum p-4 text-paper xl:sticky xl:top-0 xl:flex xl:h-svh xl:flex-col">
+    <div className="min-h-svh xl:grid xl:grid-cols-[15rem_1fr] print:block">
+      <header className="bg-kumkum p-4 text-paper xl:sticky xl:top-0 xl:flex xl:h-svh xl:flex-col xl:overflow-y-auto print:hidden">
         <p className="px-3 font-display text-2xl tracking-tight xl:mb-6 xl:mt-2">Kumbh Suraksha</p>
         <nav aria-label="Control room" className="flex flex-wrap gap-1 max-xl:mt-3 xl:flex-col xl:flex-nowrap">
           {pages.map(([path, name]) => (
@@ -92,6 +113,7 @@ function ControlRoom({ account }: { account: Account }) {
       </header>
       <main className="min-w-0 p-[clamp(1rem,2vw,1.75rem)]">
         <Paused />
+        <Unanswered />
         <Routes>
           {pages.map(([path, , Screen]) => (
             <Route key={path} path={path} element={<Screen />} />

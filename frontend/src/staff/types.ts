@@ -32,6 +32,7 @@ export type AlertRow = {
   incident_id: string | null;
   simulated: boolean;
   created_at: string;
+  escalated_at?: string | null;
 };
 export type Incident = {
   id: string;

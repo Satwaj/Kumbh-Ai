@@ -1,6 +1,9 @@
+from datetime import datetime, timedelta
+
 from fastapi import HTTPException
 from pymongo.errors import DuplicateKeyError
 
+from app.core.assumptions import ESCALATE_AFTER
 from app.core.clock import now
 from app.core.websocket import Hub
 from app.repositories.base import Repository, Row
@@ -62,6 +65,27 @@ class Alerts:
             if level == "critical":
                 self._mailer.alert(f"Critical: {title}", "Open the control room to respond.")
         return alert
+
+    async def escalate(self, at: datetime) -> None:
+        """An alert nobody has answered is raised once more, louder."""
+        for level, seconds in ESCALATE_AFTER.items():
+            forgotten = {
+                "status": "new", "level": level, "escalated_at": None,
+                "created_at": {"$lt": at - timedelta(seconds=seconds)},
+            }  # fmt: skip
+            for row in await self.rows.find(forgotten):
+                # Somebody may answer at this very moment, so the database checks again.
+                alert = await self.rows.change(row["id"], {"escalated_at": at}, forgotten)
+                if alert is None:
+                    continue
+                data = {"alert_id": alert["id"], "title": alert["title"]}
+                await self._events.add("alert_escalated", alert["zone_id"], data)
+                await self._hub.send("alert.updated", alert)
+                note = "This is simulated data.\n" if alert["simulated"] else ""
+                self._mailer.alert(
+                    f"Nobody has answered: {alert['title']}",
+                    f"{note}This alert is still waiting. Open the control room to respond.",
+                )
 
     async def move(self, alert_id: str, status: str, user_id: str | None = None) -> Row:
         """Alerts only move forward: new, acknowledged, assigned, resolved."""

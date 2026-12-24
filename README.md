@@ -18,8 +18,8 @@ A person always decides.
 | --- | --- |
 | Crowd | Simulator with 5 scenarios, phone check-in by QR or GPS, volunteer counts, camera people counting, Crowd Fusion with confidence |
 | Risk | Score from 0 to 100 with reasons, forecast for 15, 30 and 60 minutes, live updates |
-| Pilgrims | SOS, complaints in English, Hindi, Marathi and Hinglish, nearby places, safest route, lost and found, QR band, Family Guard |
-| Control room | Alerts, team dispatch, AI Plan Finder, hotspots, staff needed, incident replay, optional email |
+| Pilgrims | SOS, complaints in English, Hindi, Marathi and Hinglish (written or spoken), nearby places, safest route, lost and found, QR band, Family Guard |
+| Control room | Alerts, team dispatch, AI Plan Finder, hotspots, staff needed, incident replay, alerts raised again when nobody answers, loudspeaker texts in 3 languages, shift report as PDF, optional email |
 
 Start the backend and open http://localhost:8000/docs to see and try every path.
 
@@ -33,6 +33,10 @@ winget install --id MongoDB.Server -e
 MongoDB then starts by itself with the computer, on `mongodb://localhost:27017`. If you would rather use
 Docker, leave it out and run `docker compose up -d` before every start. Use one or the other, because both
 want the same port.
+
+**No database on this computer?** Use the free online one from step 1 of "Put it on the internet" below, and put
+its address in `MONGODB_URL` in `.env`. Give `MONGODB_DB` its own name, such as `kumbh_local`, so that test data
+never reaches the live site.
 
 ## First-time setup (Windows PowerShell)
 
@@ -60,10 +64,11 @@ npm ci
 cd ..
 ```
 
-Load the zones, teams and demo accounts, and download the two face models:
+Check the database, load the zones, teams and demo accounts, and download the two face models:
 
 ```powershell
 cd backend
+.venv\Scripts\python -m scripts.check_database
 .venv\Scripts\python -m scripts.seed
 .venv\Scripts\python -m scripts.fetch_models
 cd ..
@@ -130,7 +135,7 @@ npm run build
 - The complaint AI has no measured accuracy yet. It needs at least 100 sentences written by the team in
   `backend/ml/data/complaints_test.csv` (columns `text,type,urgency`), then `python -m ml.train_complaints`.
 - Zone capacities, risk weights and simulated crowds are our assumptions, in `backend/app/core/assumptions.py`.
-
+- Speaking a complaint uses the browser's own speech service, which works best in Chrome and may be online.
 - The camera count is an estimate. The small model misses people who are hidden in a dense crowd.
 - Phones count only the people who joined, so they can raise the Demo Zone's number but never lower it.
 

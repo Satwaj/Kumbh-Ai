@@ -145,3 +145,60 @@ def test_model_results_come_from_the_training_files(admin) -> None:
     assert set(results["forecast"]["horizons"]) == {"15", "30", "60"}
     assert results["forecast"]["horizons"]["30"]["baseline"]["mae"] > 0
     assert results["complaints"]["status"] in {"Not evaluated yet", "evaluated"}
+
+
+def test_an_alert_nobody_answers_is_raised_once_more(api, admin) -> None:
+    admin.post(f"{V1}/sim/scenario", json={"name": "medical_emergency"})
+    admin.post(f"{V1}/sim/pause")
+    alerts = api.services.alerts
+
+    def shown() -> dict:
+        return admin.get(f"{V1}/alerts").json()["items"][0]
+
+    api.run(alerts.escalate, now() + timedelta(seconds=30))
+    assert shown().get("escalated_at") is None
+    api.run(alerts.escalate, now() + timedelta(seconds=61))
+    first = shown()["escalated_at"]
+    api.run(alerts.escalate, now() + timedelta(seconds=300))
+    assert first and shown()["escalated_at"] == first
+    events = admin.get(f"{V1}/replay").json()["events"]
+    assert [event["type"] for event in events].count("alert_escalated") == 1
+
+
+def test_an_answered_alert_is_not_escalated(api, admin) -> None:
+    admin.post(f"{V1}/sim/scenario", json={"name": "medical_emergency"})
+    alert = admin.get(f"{V1}/alerts").json()["items"][0]
+    admin.post(f"{V1}/alerts/{alert['id']}/acknowledge")
+    api.run(api.services.alerts.escalate, now() + timedelta(hours=1))
+    assert admin.get(f"{V1}/alerts").json()["items"][0].get("escalated_at") is None
+
+
+def test_the_shift_report_keeps_real_and_simulated_apart(api, admin, medic) -> None:
+    empty = admin.get(f"{V1}/report").json()
+    assert empty["real"]["alerts"] == {
+        "total": 0, "critical": 0, "not_answered": 0, "escalated": 0, "minutes_to_answer": None,
+    }  # fmt: skip
+
+    api.anyone.post(f"{V1}/complaints", json={"text": "ek aadmi behosh ho gaya"})
+    task = admin.get(f"{V1}/incidents").json()["items"][0]["id"]
+    admin.post(f"{V1}/incidents/{task}/assign", json={"team_id": "medical_1"})
+    for status in ("accepted", "reached", "resolved"):
+        assert medic.patch(f"{V1}/incidents/{task}", json={"status": status}).status_code == 200
+    admin.post(f"{V1}/sim/scenario", json={"name": "medical_emergency"})
+    api.tick(6)
+
+    report = admin.get(f"{V1}/report", params={"hours": 1}).json()
+    real, simulated = report["real"], report["simulated"]
+    assert (real["incidents"]["total"], real["incidents"]["done"]) == (1, 1)
+    assert real["incidents"]["by_type"] == {"medical": 1}
+    assert real["incidents"]["minutes_to_reach"] is not None
+    assert (real["alerts"]["total"], real["alerts"]["not_answered"]) == (1, 0)
+    assert (simulated["incidents"]["total"], simulated["incidents"]["done"]) == (1, 0)
+    assert simulated["alerts"]["not_answered"] == simulated["alerts"]["total"] >= 1
+
+    zones = {zone["zone_id"]: zone for zone in report["zones"]}
+    assert zones["ramkund"]["most_people"] > 0 and zones["ramkund"]["simulated"] is True
+    assert (zones["demo"]["most_people"], zones["demo"]["simulated"]) == (0, False)
+    kinds = [event["type"] for event in report["moments"]]
+    assert kinds.index("team_assigned") < kinds.index("incident_resolved")
+    assert admin.get(f"{V1}/report", params={"hours": 99}).status_code == 422

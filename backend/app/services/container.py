@@ -24,6 +24,7 @@ from app.services.notify import Mailer
 from app.services.places import Places
 from app.services.planner import Planner
 from app.services.presence import Presence
+from app.services.report import ShiftReport
 from app.services.routes import Routes
 from app.sources.camera import CameraSource
 from app.sources.people import PhoneSource, ReportSource
@@ -49,6 +50,7 @@ class Container:
             return Repository(db, name)
 
         self.people_finder: PeopleFinder | None = None
+        self.db = db
         self.settings = settings
         self.hub = Hub()
         self.mailer = Mailer(settings)
@@ -92,6 +94,10 @@ class Container:
         self.planner = Planner(rows("plans"), self.facilities, self.live, self.events)
         self.insight = Insight(
             self.complaints.rows, self.teams, self.states, self.events, self.live
+        )
+
+        self.report = ShiftReport(
+            self.alerts.rows, self.incidents.rows, self.states, self.events, self.live
         )
 
     def load_models(self) -> None:

@@ -44,6 +44,11 @@ class Repository:
         items = await self.find(where, sort=sort, limit=limit, skip=skip)
         return {"items": items, "total": await self.rows.count_documents(where)}
 
+    async def summary(self, steps: list[Row]) -> list[Row]:
+        """Lets the database count, so that thousands of rows are not sent to the app."""
+        cursor = await self.rows.aggregate(steps, allowDiskUse=True)
+        return [clean(row) async for row in cursor]
+
     async def change(self, row_id: str, changes: Row, only_if: Row | None = None) -> Row | None:
         """One atomic update. Returns the new row, or None if `only_if` no longer holds."""
         row = await self.rows.find_one_and_update(

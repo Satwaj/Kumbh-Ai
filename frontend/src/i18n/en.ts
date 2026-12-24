@@ -107,6 +107,9 @@ export const en = {
     text: "What has happened?", example: "Ramkund ke paas toilet bahut ganda hai", where: "Where is it?",
     done: "Your report has reached the control room", understood: "We understood it as", review: "A person will read it and decide.",
     another: "Report something else", trackTitle: "Already reported?",
+    speak: "Speak instead", stopSpeaking: "I have finished", listening: "Listening. Say what is wrong and where.",
+    speakHelp: "Speak in English. For Hindi or Marathi, change the language at the top. Your browser may use an online service to turn your voice into text. We receive only the text.",
+    speakProblems: { blocked: "The browser may not use the microphone. Allow it, or write instead.", nothing: "We heard nothing. Try again, or write instead.", failed: "Speaking does not work right now. Please write instead." },
   },
   lost: {
     title: "Bring them home", lead: "Family and finders both send a photo. The computer suggests who it may be, and an officer always decides.",

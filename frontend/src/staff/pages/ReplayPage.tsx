@@ -6,37 +6,15 @@ import { Choice, ErrorNote } from "../../components/ui/Form";
 import { LevelMark } from "../../components/ui/LevelMark";
 import { KumbhMap } from "../../components/map/KumbhMap";
 import { en } from "../../i18n/en";
-import { Badge, Card, count, Empty, PageTitle, SCENARIO, Small } from "../ui";
+import { describe, type Event } from "../events";
+import { Badge, Card, count, Empty, PageTitle, Small } from "../ui";
 import { useMapZones } from "../useStaffData";
 
-type Event = { id: string; type: string; zone_id: string | null; data: Record<string, unknown>; at: string };
 type Frame = { at: string; zones: Record<string, { people: number | null; level: Level; score: number | null }> };
 type Recording = { events: Event[]; frames: Frame[] };
 
 const seconds = new Intl.DateTimeFormat("en-IN", { hour: "numeric", minute: "2-digit", second: "2-digit", timeZone: "Asia/Kolkata" });
 const stamp = (iso: string) => seconds.format(new Date(iso));
-
-function describe({ type, zone_id, data }: Event): string {
-  const zone = zone_id ? (en.zones[zone_id] ?? zone_id) : "";
-  const text: Record<string, string> = {
-    level_changed: `${zone} went from ${data.from} to ${data.to}`,
-    alert_created: `Alert: ${data.title}`,
-    alert_acknowledged: `Alert seen${zone && `, ${zone}`}`,
-    alert_assigned: `Alert has a team${zone && `, ${zone}`}`,
-    alert_resolved: `Alert closed${zone && `, ${zone}`}`,
-    incident_created: `New incident: ${data.type}${zone && `, ${zone}`}`,
-    team_assigned: `${data.team} sent${zone && ` to ${zone}`}`,
-    incident_accepted: "The team is on its way",
-    incident_reached: "The team has arrived",
-    incident_resolved: "Incident done",
-    plan_accepted: `Plan accepted: ${(data.steps as string[] | undefined)?.join(", ")}`,
-    scenario_started: `Scenario: ${SCENARIO[String(data.scenario)] ?? data.scenario}`,
-    missing_person_reported: "A missing person was reported",
-    found_person_reported: "A found person was reported",
-    person_found: "An officer confirmed a match",
-  };
-  return text[type] ?? type.replaceAll("_", " ");
-}
 
 export function ReplayPage() {
   const [minutes, setMinutes] = useState<"15" | "60" | "180">("15");

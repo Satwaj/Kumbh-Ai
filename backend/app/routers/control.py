@@ -57,6 +57,11 @@ async def replay(
     return await services.insight.replay(start or end - timedelta(minutes=30), end)
 
 
+@router.get("/report")
+async def shift_report(services: Services, _: Admin, hours: Annotated[int, Query(ge=1, le=12)] = 8):
+    return await services.report.make(hours)
+
+
 @router.get("/ml/metrics")
 async def model_metrics(services: Services, _: Admin):
     return services.insight.model_results(ARTIFACTS)

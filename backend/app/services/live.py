@@ -127,6 +127,8 @@ class Live:
         if changed:
             self._unsaved = True
             await self._hub.send("zone.updated", changed)
+        if self._ticks % SAVE_EVERY == 0:
+            await self._alerts.escalate(at)
         self._ticks += 1
         # While nothing changes nothing is written: a free online database is small.
         if self._ticks % SAVE_EVERY == 1 and self._unsaved:

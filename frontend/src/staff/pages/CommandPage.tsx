@@ -75,6 +75,7 @@ function AlertList({ alerts }: { alerts: AlertRow[] | undefined }) {
               {time(alert.created_at)}, {STEP[alert.status]?.toLowerCase()}
               {alert.simulated && ", simulated"}
             </p>
+            {alert.status === "new" && alert.escalated_at && <p className="font-semibold text-deep">Still waiting for an answer</p>}
             <div className="mt-2 flex flex-wrap gap-2">
               {alert.status === "new" && (
                 <Small tone="main" disabled={send.isPending} onClick={() => send.mutate({ path: `/alerts/${alert.id}/acknowledge` })}>

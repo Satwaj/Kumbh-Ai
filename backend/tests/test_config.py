@@ -1,6 +1,8 @@
 import pytest
+from pymongo.errors import ConfigurationError, OperationFailure, ServerSelectionTimeoutError
 
 from app.core import config
+from app.core.db import why_not
 
 GOOD = {
     "MONGODB_URL": "mongodb://localhost:27017",
@@ -36,3 +38,17 @@ def test_bad_secret_is_never_printed(monkeypatch: pytest.MonkeyPatch) -> None:
         config.load_settings()
     assert "JWT_SECRET: too short" in str(stop.value)
     assert "my-weak-secret" not in str(stop.value)
+
+
+@pytest.mark.parametrize(
+    ("error", "word"),
+    [
+        (ConfigurationError("The DNS query name does not exist: ss-word"), "Copy it again"),
+        (OperationFailure("bad auth", code=8000), "refused"),
+        (ServerSelectionTimeoutError("no answer"), "Network Access"),
+    ],
+)
+def test_a_database_problem_is_explained_without_its_own_text(error, word: str) -> None:
+    # MongoDB's message can hold a piece of the password when the address is written wrongly.
+    assert word in why_not(error)
+    assert str(error) not in why_not(error)
