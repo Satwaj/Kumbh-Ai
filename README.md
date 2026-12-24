@@ -43,15 +43,12 @@ never reaches the live site.
 ```powershell
 git clone https://github.com/Satwaj/Kumbh-Ai.git
 cd Kumbh-Ai
-copy env.example .env
+python backend\scripts\make_env.py
+notepad .env
 ```
 
-Open `.env` and fill in `JWT_SECRET` and `SIGNING_SECRET`. Each needs its own random value of 32 or
-more characters. This prints one; run it twice:
-
-```powershell
-python -c "import secrets; print(secrets.token_hex(32))"
-```
+The first command makes `.env` with two random secrets already in it. In Notepad fill in `MONGODB_URL`,
+`DEMO_ADMIN_PASSWORD` and `DEMO_FIELD_PASSWORD`. Git ignores this file; never send it to anyone.
 
 Then install:
 
