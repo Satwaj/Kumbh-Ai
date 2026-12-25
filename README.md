@@ -94,6 +94,8 @@ Open http://localhost:5180. The crowd section should list eight places.
 
 ## Put it on the internet, free
 
+The full guide with checks and repairs is in [DEPLOY.md](DEPLOY.md) (in Hinglish). In short:
+
 The website and the API run together as one service on Render, with the database on MongoDB Atlas. Vercel does
 not fit: its free functions stop after 5 minutes, and our live crowd never stops.
 
@@ -107,6 +109,7 @@ not fit: its free functions stop after 5 minutes, and our live crowd never stops
 Good to know: the free service sleeps after 15 minutes without visitors and needs about a minute to wake up, so
 open it a few minutes before a demo. While it sleeps the simulator starts again from the morning.
 To publish newer code, press Manual Deploy on Render.
+Render's free plan blocks the ports for email, so email alerts work only from your own computer.
 
 ## Checks
 
